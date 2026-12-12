@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoomFit</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }
+</script>
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">RoomFit</div>
+  <select id="scene-select" title="Scene"></select>
+  <span id="scene-stats" class="muted"></span>
+  <div class="spacer"></div>
+  <div class="group" role="group" aria-label="Tool">
+    <button id="tool-select" class="active" title="Select and move (V)">Move</button>
+    <button id="tool-measure" title="Measure a distance (M)">Measure</button>
+  </div>
+  <div class="group" role="group" aria-label="View">
+    <button id="view-3d" title="Overview (1)">3D</button>
+    <button id="view-top" title="Floor plan view (T)">Top</button>
+  </div>
+  <div class="group">
+    <button id="undo" title="Undo (Cmd/Ctrl+Z)" disabled>Undo</button>
+    <button id="redo" title="Redo (Shift+Cmd/Ctrl+Z)" disabled>Redo</button>
+  </div>
+  <button id="add-piece" title="Add a piece that is not in this room (A)">Add piece</button>
+  <button id="compare" title="Switch between the room as captured and your layout (O)">Show original</button>
+  <button id="display-toggle" title="Display options">Display</button>
+  <button id="export" title="Download the edited furniture as one GLB file">Export GLB</button>
+  <button id="save" class="primary" title="Save this layout (Cmd/Ctrl+S)">Save layout</button>
+</header>
+
+<main>
+  <aside id="sidebar">
+    <input id="search" type="search" placeholder="Search pieces" aria-label="Search pieces">
+    <div id="object-list"></div>
+  </aside>
+
+  <section id="viewport">
+    <canvas id="canvas"></canvas>
+    <div id="labels"></div>
+    <div id="banner" hidden></div>
+    <div id="display-panel" class="panel" hidden>
+      <label id="show-splat-row" hidden><input type="checkbox" id="show-splat" checked> Room as a Gaussian splat</label>
+      <label id="splat-cull-row" hidden><input type="checkbox" id="splat-cull" checked> Hide walls seen from behind, and streaks</label>
+      <label><input type="checkbox" id="show-points" checked> Room point cloud</label>
+      <label><input type="checkbox" id="show-floor" checked> Floor fill</label>
+      <label><input type="checkbox" id="show-grid" checked> 1 m grid</label>
+      <label><input type="checkbox" id="show-cameras"> Photo positions</label>
+      <label><input type="checkbox" id="snap-surface" checked> Rest pieces on what is under them</label>
+      <label class="slider">Point size <input type="range" id="point-size" min="0.004" max="0.08" step="0.002"></label>
+      <label class="slider">Mesh light <input type="range" id="light" min="0.4" max="2" step="0.05" value="1"></label>
+      <button id="reset-layout" class="danger">Reset layout to original</button>
+    </div>
+    <div id="add-panel" class="panel" hidden>
+      <div class="panel-head"><strong>Add a piece</strong><button id="add-close" title="Close (Esc)">Close</button></div>
+      <select id="add-source" aria-label="Where the piece comes from"></select>
+      <input id="add-search" type="search" placeholder="Search" aria-label="Search pieces to add">
+      <div id="add-list"></div>
+      <div class="muted">Width × depth × height in metres. Click a piece, then click the floor.</div>
+      <hr>
+      <strong>Import a mesh file</strong>
+      <input id="add-file" type="file" accept=".glb,.gltf,.obj,.ply,.stl" aria-label="Mesh file">
+      <div class="pair"><input id="add-label" type="text" placeholder="Name" aria-label="Name"><input id="add-kind" type="text" placeholder="Kind, e.g. sofa" aria-label="Kind"></div>
+      <div class="pair">
+        <select id="add-dimension" aria-label="Which real dimension you know">
+          <option value="height">Real height</option>
+          <option value="width">Real width (longer side)</option>
+          <option value="depth">Real depth (shorter side)</option>
+          <option value="">Already in metres</option>
+        </select>
+        <input id="add-value" type="number" min="0" step="0.01" placeholder="0.90" aria-label="Real size">
+        <select id="add-unit" aria-label="Unit"><option value="m">m</option><option value="cm">cm</option><option value="in">in</option></select>
+      </div>
+      <div class="pair"><span class="muted">Up axis in the file</span>
+        <select id="add-up" aria-label="Up axis in the file"><option value="y">Y (glTF, GLB)</option><option value="z">Z</option><option value="-y">−Y</option><option value="-z">−Z</option></select>
+      </div>
+      <button id="add-import" class="primary">Import and place</button>
+    </div>
+    <div id="photo-view" hidden>
+      <img id="photo-view-img" alt="Input photo taken from this viewpoint">
+      <div class="caption"><span id="photo-view-caption"></span><button id="photo-view-close" title="Close">Close</button></div>
+    </div>
+    <div id="photos"></div>
+    <div id="hint" class="muted"></div>
+    <div id="toast" hidden></div>
+    <div id="loading"><div class="box"><div id="loading-text">Loading</div><div class="bar"><div id="loading-bar"></div></div></div></div>
+  </section>
+
+  <aside id="inspector">
+    <div id="inspector-empty" class="muted">
+      <p><strong>Click a piece</strong> to select it.</p>
+      <p>Drag the selected piece to move it along the floor. Drag the round handle, or hold Shift and drag, to turn it.</p>
+      <p class="keys">
+        <kbd>Q</kbd> <kbd>E</kbd> turn 15°<br>
+        <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> nudge 5 cm<br>
+        <kbd>D</kbd> duplicate · <kbd>Del</kbd> remove<br>
+        <kbd>A</kbd> add a piece from another room or a file<br>
+        <kbd>H</kbd> hide · <kbd>F</kbd> focus<br>
+        <kbd>M</kbd> measure · <kbd>T</kbd> top view<br>
+        <kbd>O</kbd> original vs. yours<br>
+        <kbd>B</kbd> room as splat or dots
+      </p>
+    </div>
+    <div id="inspector-body" hidden>
+      <h2 id="i-name"></h2>
+      <div id="i-kind" class="muted"></div>
+      <dl>
+        <dt>Width</dt><dd id="i-w"></dd>
+        <dt>Depth</dt><dd id="i-d"></dd>
+        <dt>Height</dt><dd id="i-h"></dd>
+      </dl>
+      <div id="i-tape" class="note" hidden></div>
+      <div class="field"><label for="i-x">Position X</label><input id="i-x" type="number" step="0.05"> <span class="unit">m</span></div>
+      <div class="field"><label for="i-z">Position Z</label><input id="i-z" type="number" step="0.05"> <span class="unit">m</span></div>
+      <div class="field"><label for="i-y">Base height</label><input id="i-y" type="number" step="0.05"> <span class="unit">m</span></div>
+      <div class="field"><label for="i-yaw">Rotation</label><input id="i-yaw" type="number" step="5"> <span class="unit">°</span></div>
+      <input id="i-yaw-range" type="range" min="-180" max="180" step="1" aria-label="Rotation">
+      <div id="i-support" class="note" hidden></div>
+      <div id="i-overlap" class="note warn" hidden></div>
+      <div id="i-room" class="note warn" hidden></div>
+      <div id="i-fit" class="note" hidden></div>
+      <div class="buttons">
+        <button id="i-rot-l" title="Turn 90° left">↺ 90°</button>
+        <button id="i-rot-r" title="Turn 90° right">↻ 90°</button>
+        <button id="i-focus" title="Focus (F)">Focus</button>
+        <button id="i-duplicate" title="Duplicate (D)">Duplicate</button>
+        <button id="i-hide" title="Hide (H)">Hide</button>
+        <button id="i-reset" title="Put this piece back where it was captured">Put back</button>
+        <button id="i-delete" class="danger" title="Remove (Del)">Remove</button>
+      </div>
+    </div>
+  </aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

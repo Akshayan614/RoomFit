@@ -1,0 +1,176 @@
+{
+ "hallway": {
+  "stats": {
+   "pieces": 5,
+   "points": 804527,
+   "splats": 708394,
+   "photos": 7,
+   "sourceTriangles": 1545172,
+   "triangles": 150000,
+   "fpsPoints": 60,
+   "fpsSplat": 60,
+   "loadSeconds": 0.4,
+   "megabytes": {
+    "points.bin": 12.1,
+    "meshes.bin": 2.9,
+    "splat.bin": 31.2
+   }
+  },
+  "checks": [
+   {
+    "name": "heights shown against tape",
+    "ok": true,
+    "detail": "chair_001 -0.4%, chair_002 -9.5%, chair_003 -1.9%, chair_004 -6.8%, chair_005 -5.1%"
+   },
+   {
+    "name": "typing X moves the piece and changes nothing else",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "undo puts it back",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "redo moves it again",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "D duplicates the selected piece",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "Del removes it",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "layout snapshot is stable",
+    "ok": true,
+    "detail": ""
+   }
+  ]
+ },
+ "meeting_room": {
+  "stats": {
+   "pieces": 43,
+   "points": 1682874,
+   "splats": 1072460,
+   "photos": 36,
+   "sourceTriangles": 18778112,
+   "triangles": 1290000,
+   "fpsPoints": 60,
+   "fpsSplat": 33,
+   "loadSeconds": 1,
+   "megabytes": {
+    "points.bin": 25.2,
+    "meshes.bin": 25.2,
+    "splat.bin": 47.2
+   }
+  },
+  "checks": [
+   {
+    "name": "typing X moves the piece and changes nothing else",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "undo puts it back",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "redo moves it again",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "pieces on a table move with the table",
+    "ok": true,
+    "detail": "cabinet_001 carries remote_control_001, tablet_001"
+   },
+   {
+    "name": "and turn with it",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "D duplicates the selected piece",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "Del removes it",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "layout snapshot is stable",
+    "ok": true,
+    "detail": ""
+   }
+  ]
+ },
+ "pennovation_floor": {
+  "stats": {
+   "pieces": 125,
+   "points": 1958632,
+   "splats": 0,
+   "photos": 154,
+   "sourceTriangles": 78465348,
+   "triangles": 3749998,
+   "fpsPoints": 60,
+   "fpsSplat": null,
+   "loadSeconds": 1.9,
+   "megabytes": {
+    "points.bin": 29.4,
+    "meshes.bin": 73.1
+   }
+  },
+  "checks": [
+   {
+    "name": "typing X moves the piece and changes nothing else",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "undo puts it back",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "redo moves it again",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "pieces on a table move with the table",
+    "ok": true,
+    "detail": "chair_006 carries pillow_002"
+   },
+   {
+    "name": "and turn with it",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "D duplicates the selected piece",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "Del removes it",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "layout snapshot is stable",
+    "ok": true,
+    "detail": ""
+   }
+  ]
+ }
+}

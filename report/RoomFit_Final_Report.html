@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RoomFit: Final Project Report</title>
+<style>
+  @page { size: Letter; margin: 1in 1in 0.95in 1in; }
+  * { box-sizing: border-box; }
+  html { font-family: "Times New Roman", Times, serif; font-size: 11pt; color: #000; }
+  body { margin: 0; line-height: 1.32; text-align: justify; hyphens: manual; -webkit-hyphens: manual; }
+  p { margin: 0 0 6.5pt 0; orphans: 2; widows: 2; }
+  h1.title { font-size: 19pt; font-weight: bold; text-align: center; line-height: 1.2; margin: 0 0 8pt 0; hyphens: none; }
+  .subtitle { text-align: center; font-size: 11.5pt; margin: 0 0 12pt 0; }
+  .author { text-align: center; margin: 0 0 2pt 0; font-size: 12pt; }
+  .affil { text-align: center; margin: 0 0 14pt 0; font-size: 10.5pt; }
+  .affil span.mono, .mono { font-family: "Courier New", Courier, monospace; font-size: 0.92em; }
+  h2 { font-size: 13pt; font-weight: bold; margin: 15pt 0 5pt 0; text-align: left; break-after: avoid; hyphens: none; }
+  h3 { font-size: 11.5pt; font-weight: bold; margin: 12pt 0 4pt 0; text-align: left; break-after: avoid; hyphens: none; }
+  h4 { font-size: 11pt; font-weight: bold; font-style: italic; margin: 8pt 0 3pt 0; text-align: left; break-after: avoid; }
+  .abstract { margin: 0 0.45in 10pt 0.45in; font-size: 10.5pt; }
+  .abstract h2 { text-align: center; font-size: 11pt; margin: 0 0 4pt 0; }
+  .run { font-weight: bold; font-style: italic; }
+  ul, ol { margin: 0 0 6.5pt 0; padding-left: 20pt; }
+  li { margin-bottom: 2.5pt; }
+  table { border-collapse: collapse; width: 100%; font-size: 9.6pt; line-height: 1.22; margin: 0 0 3pt 0; text-align: left; hyphens: none; }
+  table thead th { border-top: 1.1pt solid #000; border-bottom: 0.6pt solid #000; font-weight: bold; padding: 3pt 5pt; vertical-align: bottom; }
+  table td { padding: 2.6pt 5pt; vertical-align: top; }
+  table tbody tr:last-child td { border-bottom: 1.1pt solid #000; }
+  table tr.rule td { border-top: 0.6pt solid #000; }
+  table.nb1 td:first-child { white-space: nowrap; }
+  table.small { font-size: 9pt; }
+  table.small td, table.small thead th { padding-left: 3.5pt; padding-right: 3.5pt; }
+  td.num, th.num { text-align: right; }
+  td.num { white-space: nowrap; }
+  td.c, th.c { text-align: center; }
+  .tablewrap { margin: 9pt 0 10pt 0; break-inside: avoid; }
+  .tcap { font-size: 9.8pt; margin: 0 0 4pt 0; text-align: left; hyphens: none; }
+  .tcap b, .fcap b { font-weight: bold; }
+  .tnote { font-size: 9pt; margin: 2pt 0 0 0; text-align: left; }
+  figure { margin: 10pt 0 11pt 0; break-inside: avoid; }
+  figure img { display: block; width: 100%; height: auto; }
+  .fcap { font-size: 9.8pt; margin: 5pt 0 0 0; text-align: justify; line-height: 1.25; }
+  .grid { display: grid; gap: 5pt; }
+  .g2 { grid-template-columns: 1fr 1fr; }
+  .g3 { grid-template-columns: 1fr 1fr 1fr; }
+  .lab { font-size: 9pt; text-align: center; margin: 2pt 0 3pt 0; hyphens: none; line-height: 1.2; }
+  .labrow { display: grid; grid-template-columns: 1fr 1fr 1fr; font-size: 9pt; text-align: center; margin-bottom: 2pt; }
+  .crop { overflow: hidden; width: 100%; }
+  .crop img { max-width: none; }
+  .crop.sofa { aspect-ratio: 1680 / 1120; }
+  .crop.sofa img { width: 159.52%; margin-left: -29.76%; margin-top: -22.6%; }
+  .crop.wide { aspect-ratio: 1000 / 650; }
+  .crop.wide2 { aspect-ratio: 1000 / 720; }
+  .crop.wide2 img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .crop.wide img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .crop.top { aspect-ratio: 1680 / 1400; }
+  .crop.top img { width: 159.52%; margin-left: -29.76%; margin-top: -5.8%; }
+  .eq { display: grid; grid-template-columns: 1fr auto; align-items: center; margin: 4pt 0 6pt 0; break-inside: avoid; }
+  .eq img { width: 100%; max-width: 5.6in; margin: 0 auto; display: block; }
+  .eq span { font-size: 11pt; }
+  .refs { font-size: 9.5pt; line-height: 1.22; padding-left: 22pt; text-align: left; }
+  .refs li { margin-bottom: 1pt; }
+  .nb { white-space: nowrap; }
+  .keep { break-inside: avoid; }
+  .pb { break-before: page; }
+</style>
+</head>
+<body>
+
+<h1 class="title">RoomFit: An Editable True-Scale 3D Copy of Your Room<br>from Phone Photos</h1>
+<p class="subtitle">CIS 5810 Final Project Report · Fall 2026</p>
+<p class="author">Akshayan Nagarajah</p>
+<p class="affil">Group 57 · Option 1: assembling existing modules into an application · solo project<br>
+<span class="mono">aknag@engineering.upenn.edu</span></p>
+
+<div class="abstract">
+<h2>Summary</h2>
+<p>RoomFit turns a few phone photos of a room into a 3D copy of that room in which every piece of furniture is its own mesh at its real size, standing where it stands. Because each piece is separate, the copy can be edited: a piece can be measured, moved, turned or removed, and a piece that is not in the room can be added to see whether it fits. A plain 3D scan cannot do this, because nothing in it says which part of the surface is the chair.</p>
+<p>The system chains pretrained models with classical geometry. Depth Anything 3 gives depth and cameras, a vision-language model lists the objects, SAM3 segments them, SAM 3D Objects produces one mesh per piece, and RANSAC, ICP and a scale-and-pose fit give each mesh a metric size and a place on the floor. The room behind the furniture is a Gaussian splat trained from the same photos, and the result opens in a browser editor.</p>
+<p>The project went through seven rounds of evaluation and change. The first four, reported at the midterm, brought mean mesh height error on the tape-measured test scene from 32.7% to under 5%, replaced the typed object list with a vision-language model, and extended the pipeline from a hallway with five chairs to a meeting room with 43 pieces and a building floor. The three new rounds are the emphasis of this report. Iteration 5 replaces the point-cloud background with a Gaussian splat of the room without its furniture: on held-out photos PSNR rises from 14.1 to 20.5 dB and the share of room pixels left empty falls from 8.6% to 1.3%. A second round, after the splat had been used in the editor, holds the Gaussians of the walls and floor on the room’s planes, corrects the cameras during training and fills surface no photo saw, so that the room reads as a room from above as well as from the photos. Iteration 6 replaces the desktop viewer with a browser editor in which pieces are moved, turned, duplicated and removed with undo; the largest scene loads in 1.9 s. Iteration 7 adds pieces that are not in the room, from another scene or from any mesh file with one known dimension, and a fit check whose false alarms on pieces at their captured positions fell from 53 of 173 to none.</p>
+</div>
+
+<h2>1&nbsp;&nbsp;Problem Definition and Audience</h2>
+
+<p>A person planning a room works from a tape measure and guesswork. The question is always the same: how large are the things in this room, and what happens if one of them moves, leaves, or is replaced by something else? RoomFit’s goal is an editable, true-scale 3D copy of a room made from plain phone photos. Every piece of furniture already in the room becomes its own mesh, at its real size, standing where it stands, and the copy can be rearranged.</p>
+
+<p><span class="run">Audience.</span> Renters planning a layout before a move, and shoppers checking whether a spot is large enough for a new piece. Neither group owns a depth sensor or is willing to model a room by hand.</p>
+
+<p><span class="run">Why existing tools fall short.</span> Retailer AR applications need a LiDAR phone and a catalog of pre-built models. A 3D scan, whether a point cloud or a Gaussian splat, is one fused surface: nothing in it says which points are the chair, so the chair cannot be moved. Image-to-3D models such as TRELLIS [4] and SAM 3D Objects [3] give a good mesh of one object but not its real size or where it stands. RoomFit uses the generator for shape only and takes scale and position from multi-view depth.</p>
+
+<p><span class="run">Change of goal since the proposal.</span> The proposal aimed to insert a new piece, photographed in a store, into photos of the room. The hard part is the same in both cases: a generated mesh arrives in arbitrary units with no position, and it has to be given a metric scale and a place on the floor. Furniture already in the room is where a tape measure gives ground truth, so the goal became the room copy itself. Inserting a new piece returned in iteration 7 as an operation on that copy.</p>
+
+<p><span class="run">Targets.</span> Three targets were set at the proposal and kept throughout. Section 5.4 reports where each one stands.</p>
+<ol>
+  <li><b>The right pieces, nothing typed.</b> Every piece of furniture in the room appears once, with no misses and no duplicates, and the user writes no prompts.</li>
+  <li><b>True size, on the floor.</b> Each piece’s height and width are within 10% of a tape measurement, and its base is within 2 cm of the floor.</li>
+  <li><b>Fast enough to use.</b> A scene of a few photos finishes in under 5 minutes on one GPU.</li>
+</ol>
+
+<h2>2&nbsp;&nbsp;Solution and Pipeline</h2>
+
+<p>One command, <span class="mono">roomfit.py</span>, runs ten stages in order. Each stage is its own process, so one GPU holds one model at a time, and each writes files that the next one reads, so any stage can be inspected and rerun alone. All thresholds are one fixed recipe, the same for every scene. Stages 1 to 8 were in place at the midterm; stages 9 and 10 are new.</p>
+
+<figure>
+  <img src="figures/pipeline.jpg" alt="Pipeline stages on the meeting room">
+  <p class="fcap"><b>Figure 1.</b> Stages 1 to 8 on the meeting room. Top: three of the 36 input frames, DA3’s depth for one of them, and the SAM3 masks with one chair followed across frames. Bottom: the room cloud with the recovered cameras, that chair’s per-frame copies before and after registration (one color per frame), its SAM 3D mesh, and the scene with every mesh placed.</p>
+</figure>
+
+<ol>
+  <li><b>Room geometry (Depth Anything 3 [1]).</b> All photos go through DA3 together at 504 px. It returns per-view depth, confidence, intrinsics <i>K</i> and world-to-camera extrinsics [<i>R</i> | <b>t</b>] in one shared metric frame. Back-projecting every pixel (Equation 1) gives the room point cloud; the least confident 10% of pixels in each view are dropped.</li>
+  <li><b>Object inventory (vision-language model).</b> The photos go to a VLM, which returns one entry per kind of object: a short SAM3 prompt, the number it expects, and whether the object sits on the floor or on a table.</li>
+  <li><b>Masks and cross-view association (SAM3 [2]).</b> SAM3 segments every photo with every prompt; masks scoring under 0.7 are dropped. Each mask is eroded by one pixel, stripped of its noisiest depth edges, cut to its own depth band and back-projected. Masks from different photos whose 3D centers are within 0.3 m become one object. Two masks from the same photo never merge, which keeps neighboring chairs apart.</li>
+  <li><b>Per-object registration (ICP [8]).</b> Each object’s copies from different photos are registered onto the copy with the most points, so the fused cloud is one object and not several side by side.</li>
+  <li><b>Mesh (SAM 3D Objects [3]).</b> The photo in which the object’s mask is largest and not cut by the image border goes to SAM 3D with the mask and DA3’s depth. Only the mesh is kept; it is upright but in arbitrary units.</li>
+  <li><b>Floor and leveled frame (RANSAC [7]).</b> RANSAC on the room cloud finds the floor plane <b>n</b>·<b>x</b> + <i>d</i> = 0 with a 3.5 cm inlier threshold. The scene is rotated so the floor normal points up, and every later measurement is taken in that frame.</li>
+  <li><b>Scale and placement.</b> Candidate scales are scored by how well the scaled mesh matches the object’s cloud with the mesh standing on the floor. The floor-to-top candidate (Equation 2) is among them. A yaw and a floor position are then fitted from 36 starting rotations. A small object whose cloud sits on a table rests on that table’s mesh.</li>
+  <li><b>Scene assembly.</b> Each object’s points are removed from the room cloud and its mesh is put in their place. The result is exported as one GLB file.</li>
+  <li><b>Room splat (gsplat [5, 6]). New, iteration 5.</b> A Gaussian splat of the room without its furniture is trained from the same photos, starting from DA3’s points, cameras and depth. Furniture pixels are left out of every loss, so floor and wall hidden behind a chair in one photo are filled in by the photos that do see them. In the final recipe the Gaussians are flat discs held on the room’s planes, the cameras are corrected during training, and surface that no photo saw is filled in.</li>
+  <li><b>Editor. New, iterations 6 and 7.</b> The scene is packed into a bundle for a browser editor: one thinned mesh per piece stored about a pivot at the center of its base, the room cloud, the splat, the cameras and a few photos. In the editor a piece’s pose is one floor position and one angle. Pieces are moved, turned, duplicated, removed and measured, and new pieces are added from other scenes or from mesh files.</li>
+</ol>
+
+
+<p>Back-projection of a pixel (<i>u</i>, <i>v</i>) with depth <i>z</i>, used in stages 1, 3 and 9:</p>
+<div class="eq"><img src="figures/eq_backproject.png" alt="X_w = R^T (z K^-1 [u v 1]^T - t)"><span>(1)</span></div>
+<p>Floor-to-top scale for a mesh of canonical height <i>H</i>. The numerator is the 99.5th-percentile height of the object’s cloud <i>P</i> minus the floor height <i>h</i><sub>0</sub>:</p>
+<div class="eq"><img src="figures/eq_scale.png" alt="s_ft = (q_99.5(y(P)) - h_0) / H"><span>(2)</span></div>
+
+<p>An optional stage that refines DA3’s camera poses with ICP also exists. It helped on the hallway but is not reliable on every scene, so it is off by default.</p>
+
+<p><span class="run">Test scenes.</span> Three scenes are used throughout. The <i>hallway</i> is seven portrait photos of an apartment hallway and the room beyond it, with two black office chairs and three gray stools; every chair is 0.914 m (36 in) tall by tape, the office chairs are 0.559 m wide and the stools 0.457 m. It is the only one of the three with tape measurements. The <i>meeting room</i> is 36 frames from a phone video and holds 43 pieces after review. The <i>Pennovation floor</i> is the ground floor of a building; the reconstruction used in iterations 6 and 7 is a later and larger one (154 frames, 125 pieces after review) than the 62-frame, 64-piece run in the midterm report. Three further tape-measured scenes (a second chair scene and two plant scenes) are used in iterations 2 and 4.</p>
+
+<h2>3&nbsp;&nbsp;Baseline Results</h2>
+
+<p>The baseline is the whole pipeline in its crudest form, run end to end on the hallway: DA3 room geometry, SAM3 masks from the typed prompt “chair”, one TRELLIS mesh per chair scaled by the ratio of point-cloud extents to mesh extents, dropped onto the RANSAC floor plane and viewed as a 3D scene.</p>
+
+
+<figure>
+  <img src="figures/baseline_hallway.jpg" alt="Hallway photos and the baseline reconstruction" style="width:80%; margin:0 auto;">
+  <p class="fcap"><b>Figure 2.</b> The test hallway. Left: four of the seven photos. Right: the baseline in the viewer, with the room cloud, each chair’s cloud in its own color, and the TRELLIS meshes.</p>
+</figure>
+
+<ul>
+  <li><b>Benchmark against tape.</b> Mesh heights came out at 0.65, 0.43, 0.42, 0.80 and 0.77 m against 0.914 m, an error of −12% to −54%. The room geometry itself was sound: DA3 recovered all 7 poses over 7.4 m of camera travel, and the room cloud spans 3.0 by 3.7 by 5.6 m.</li>
+  <li><b>Inspection as the first user.</b> Walking through the scene in the viewer, one gray stool floated about 2.3 m above the floor, every chair looked too small next to the doors, and the stools’ footprints were stretched well past their real 0.46 m width.</li>
+  <li><b>Runtime.</b> All stages ran in about 4 minutes on one 24 GB GPU.</li>
+</ul>
+
+<p>The ranked failure list from this round was: (1) a chair floating in the air, (2) meshes too small, (3) inflated footprints. Iteration 1 took the first, because a floating chair makes every other judgment about the scene impossible.</p>
+
+
+<h2>4&nbsp;&nbsp;Development Iterations 1 to 4 (Reported at the Midterm)</h2>
+
+<p>Table 1 lists all seven iterations. Each followed the same cycle: observe a failure in the output, diagnose its cause, change one stage, and evaluate again. This section condenses the four rounds from the proposal and midterm reports; Section 5 reports the three new ones in full.</p>
+
+<div class="tablewrap">
+<p class="tcap"><b>Table 1.</b> The seven development iterations.</p>
+<table>
+<thead><tr><th style="width:4%">#</th><th style="width:27%">Failure observed</th><th style="width:33%">Change</th><th>Result of the re-evaluation</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>One chair floats 2.3 m above the floor</td><td>Longer attachment limit; a single floor plane</td><td>All five chairs on the floor; cloud heights within 7% of tape</td></tr>
+<tr><td>2</td><td>Meshes 12 to 54% too short</td><td>Filter ablation, leveled scoring, floor-to-top scale</td><td>Mean height error 32.7% → 3.5% on the hallway; 8.4% over 15 objects</td></tr>
+<tr><td>3</td><td>The object list is typed by hand</td><td>VLM inventory, cross-prompt merge, box fallback</td><td>18 kinds listed for $0.10; 27 of 28 expected chairs rebuilt</td></tr>
+<tr><td>4</td><td>Mesh generator never compared with an alternative</td><td>SAM 3D Objects replaces TRELLIS; larger scenes</td><td>Height error 3.7% and 4.6% on the chair scenes (TRELLIS: 10.2%, 20.2%)</td></tr>
+<tr class="rule"><td>5</td><td>The room behind the meshes is sparse dots with holes</td><td>Gaussian splat of the room without its furniture</td><td>Held-out PSNR 14.1 → 20.5 dB; empty room pixels 8.6% → 1.3%. Second round: median distance of a Gaussian from its wall or floor 2.7 → 1.8 cm, normals on the surface 10% → 100%</td></tr>
+<tr><td>6</td><td>The copy can be viewed but not edited; 10 min to open the largest scene</td><td>Browser editor on a per-piece bundle</td><td>Move, turn, duplicate, remove, undo; loads in 0.4 to 1.9 s; 45 to 60 frames per second</td></tr>
+<tr><td>7</td><td>Only pieces already in the room can be tried</td><td>Add a piece from another scene or a mesh file; fit check</td><td>Imported piece exact in the typed dimension and on the floor; false alarms 53 of 173 → 0</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>4.1&nbsp;&nbsp;Iteration 1: The Floating Chair</h3>
+
+<p><span class="run">Observed.</span> One gray stool hovered above the floor in the 3D view.</p>
+<p><span class="run">Diagnosed.</span> That stool is seen in only one photo and its point cloud stops 0.53 m above the floor, because its thin legs were never reconstructed. Its contact band was farther than the 0.35 m limit for attaching an object to a support plane, so placement fell back to the cloud’s median height. Separately, the RANSAC floor normal is 24.1° from DA3’s up axis because the photos look down, so heights read along DA3’s axis were wrong by up to 47%.</p>
+<p><span class="run">Changed.</span> The attachment limit was raised to 0.9 m and the scene restricted to a single floor plane. Both were needed: with only the limit raised, a second plane at seat height captured two stools.</p>
+<p><span class="run">Re-evaluated.</span> All five chairs sit on the floor, and heights measured from the floor plane to the top of each cloud are within 7% of tape, including the stool with no legs (Table 2). The clouds were now the right height, but the meshes placed on them were still 12 to 54% too small. That set iteration 2.</p>
+
+<div class="tablewrap">
+<p class="tcap"><b>Table 2.</b> Iteration 1. Point-cloud height of each hallway chair against the 0.914 m tape height, read along DA3’s up axis (before) and from the fitted floor plane (after).</p>
+<table class="nb1">
+<thead><tr><th>Chair</th><th class="num">Photos seen in</th><th class="num">Cloud bottom above floor</th><th class="num">Height along DA3 axis</th><th class="num">Height from floor plane</th></tr></thead>
+<tbody>
+<tr><td>Black office chair A</td><td class="num">4</td><td class="num">0.03 m</td><td class="num">1.03 m (+12%)</td><td class="num">0.95 m (+4%)</td></tr>
+<tr><td>Black office chair B</td><td class="num">2</td><td class="num">0.01 m</td><td class="num">0.99 m (+8%)</td><td class="num">0.89 m (−3%)</td></tr>
+<tr><td>Gray stool A</td><td class="num">3</td><td class="num">0.17 m</td><td class="num">0.80 m (−12%)</td><td class="num">0.87 m (−5%)</td></tr>
+<tr><td>Gray stool B</td><td class="num">4</td><td class="num">0.00 m</td><td class="num">0.91 m (−1%)</td><td class="num">0.90 m (−1%)</td></tr>
+<tr><td>Gray stool C</td><td class="num">1</td><td class="num">0.53 m</td><td class="num">0.49 m (−47%)</td><td class="num">0.85 m (−7%)</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>4.2&nbsp;&nbsp;Iteration 2: Meshes Too Small</h3>
+
+<p><span class="run">Observed.</span> In the viewer every mesh sat inside its own colored point cloud, visibly shorter than it. Against tape the meshes were 12 to 54% too short.</p>
+<p><span class="run">Diagnosed.</span> Two separate causes. First, the mask and cloud filters that remove background points also delete thin chair legs, so clouds start 3.5 to 7.5 cm above the floor and the mesh is scaled to a cloud that is too short. Second, the scale scorer compared like with unlike: DA3’s up axis is tilted 24° from the floor normal, and a workaround for its flipped axis meant the mesh was scored upside down against its cloud.</p>
+<p><span class="run">Changed.</span> Three steps, each prompted by why the previous one still failed. <i>Step 1, filter ablation:</i> 22 filter variants were run across four tape-measured scenes (15 objects). Turning off mask erosion alone took gray stool A’s cloud from −23.7% to −1.6% of its true height; turning every filter off fixed heights but let wall points in, and cloud widths went 100 to 228% too wide. The recipe kept is 1-pixel erosion, a 0.5% trim, and a new depth-band filter that keeps only the continuous band of depth around the object. <i>Step 2, leveled scoring:</i> scale is scored in a frame rotated so the floor normal is up. <i>Step 3, floor-to-top scale:</i> one more candidate scale was added (Equation 2). The top of an object is almost always seen and the floor comes from the whole scene, so a cloud with no legs no longer shrinks the mesh.</p>
+<p><span class="run">Re-evaluated.</span> Table 3 gives the error per chair after each step. Leveled scoring fixed the four chairs whose clouds reach the floor; only the floor-to-top candidate fixed stool C, whose cloud stops at the seat. Over all 15 objects in the four scenes, mean mesh height error went from 24.5% (step 1) to 13.5% (step 2) to 8.4% (step 3).</p>
+
+<div class="tablewrap">
+<p class="tcap"><b>Table 3.</b> Iteration 2. Mesh height error against the 0.914 m tape height on the hallway.</p>
+<table class="nb1">
+<thead><tr><th>Chair</th><th class="num">Baseline</th><th class="num">Step 1: filters</th><th class="num">Step 2: leveled</th><th class="num">Step 3: floor-to-top</th></tr></thead>
+<tbody>
+<tr><td>Black office chair A</td><td class="num">−28.8%</td><td class="num">−23.8%</td><td class="num">−6.9%</td><td class="num">+0.1%</td></tr>
+<tr><td>Black office chair B</td><td class="num">−12.1%</td><td class="num">−6.9%</td><td class="num">−5.6%</td><td class="num">−6.3%</td></tr>
+<tr><td>Gray stool A</td><td class="num">−53.1%</td><td class="num">−42.8%</td><td class="num">−5.4%</td><td class="num">−3.5%</td></tr>
+<tr><td>Gray stool B</td><td class="num">−15.9%</td><td class="num">−9.5%</td><td class="num">−1.5%</td><td class="num">−1.3%</td></tr>
+<tr><td>Gray stool C (one photo, no legs)</td><td class="num">−53.8%</td><td class="num">−46.5%</td><td class="num">−56.7%</td><td class="num">−6.3%</td></tr>
+<tr class="rule"><td><b>Mean absolute error</b></td><td class="num"><b>32.7%</b></td><td class="num"><b>25.9%</b></td><td class="num"><b>15.2%</b></td><td class="num"><b>3.5%</b></td></tr>
+</tbody>
+</table>
+</div>
+
+<figure>
+  <img src="figures/scale_before_after.jpg" alt="Meshes before and after the scale fixes" style="width:78%; margin:0 auto;">
+  <p class="fcap"><b>Figure 3.</b> The same viewer camera before (step 1) and after (step 3). Top: the two office chairs. Bottom: gray stool B. Before, each mesh is smaller than its colored cloud and offset from it. After, each mesh fills its cloud and stands on the floor.</p>
+</figure>
+
+<p><span class="run">What the re-evaluation said next.</span> Height was now inside the 10% target for every chair, but width moved the other way: mean mesh width error on the hallway rose from 22.1% to 60.0%. With the height right, the mesh was scaled up to a cloud that was too wide, because each photo’s copy of a chair landed in a slightly different place; for the closest stool the copies sat 42 cm apart. Per-object registration (stage 4) was added for this and cut mean cloud width error from 35.9% to 10.5%.</p>
+
+<h3>4.3&nbsp;&nbsp;Iteration 3: A VLM Writes the Object List</h3>
+
+<p><span class="run">Observed.</span> Every run began with the prompt “chair” typed by hand. Target 1 says the user types nothing, and a real room holds a dozen kinds of object that would each need a prompt SAM3 understands.</p>
+<p><span class="run">Changed.</span> A new inventory stage sends all photos, downscaled to 1024 px, to a VLM with a fixed JSON schema. It returns one entry per kind of object: a short SAM3 prompt, the number of instances expected, whether the object sits on the floor or on a table, a typical size, and the photos it appears in.</p>
+<p><span class="run">First evaluation and diagnosis.</span> On the hallway the VLM proposed “black office chair” (2 expected) and “gray counter stool” (3 expected), the correct count, yet the pipeline built 8 chairs for 5 real ones. The mask overlays showed that SAM3 ignores the adjective: both prompts return the same gray stool (Figure 4), and association ran per prompt, so a stool found under two prompts was never merged. On an 18-photo meeting-room capture, sending photos 10 per request produced 27 categories because each batch named the same things differently.</p>
+
+<figure>
+  <img src="figures/sam3_adjective.jpg" alt="Two prompts return the same stool" style="width:74%; margin:0 auto;">
+  <p class="fcap"><b>Figure 4.</b> Why the hallway came out with 8 chairs. The prompts “black office chair” and “gray counter stool” both return the same gray stool, so it was built twice.</p>
+</figure>
+
+<p><span class="run">Fixed.</span> Prompts are limited to two plain words and checked automatically, with one retry that lists the errors. Up to 30 photos go in a single request. Objects from different prompts whose masks overlap by at least 0.9 IoU in the photos they share are merged. Where a prompt finds nothing in a photo the inventory lists, the VLM is asked for a box around each instance and SAM3 runs again with the text plus the box.</p>
+<p><span class="run">Re-evaluated.</span> On the 36-frame meeting room one request returned 18 kinds and 53 expected instances for $0.10 (Table 4). One prompt, “table”, was added by hand, because the inventory deliberately leaves out surfaces that objects rest on. SAM3 produced 610 masks from text and 35 more through the box fallback, which became 54 objects; 11 were removed after review, leaving 43. Target 1 was therefore half met: almost nothing was typed, but duplicates and single-photo fragments still had to be removed by hand, and the box fallback was slow (34 calls took about 12 minutes).</p>
+
+<div class="tablewrap">
+<p class="tcap"><b>Table 4.</b> Iteration 3. The VLM inventory of the meeting room against what the pipeline rebuilt and kept.</p>
+<table>
+<thead><tr><th>Kind</th><th class="num">VLM expected</th><th class="num">Rebuilt and kept</th></tr></thead>
+<tbody>
+<tr><td>Chair</td><td class="num">28</td><td class="num">27</td></tr>
+<tr><td>Table (prompt added by hand)</td><td class="num">not listed</td><td class="num">4</td></tr>
+<tr><td>Trash bin</td><td class="num">1</td><td class="num">2</td></tr>
+<tr><td>Wipes container</td><td class="num">2</td><td class="num">2</td></tr>
+<tr><td>Cabinet, whiteboard, monitor, keyboard, tablet, tissue box, remote control, eraser</td><td class="num">1 each</td><td class="num">1 each</td></tr>
+<tr><td>Mouse, marker, power strip</td><td class="num">10 in total</td><td class="num">0</td></tr>
+<tr><td>Speaker, headset, tape roll, power adapter</td><td class="num">1 each</td><td class="num">0</td></tr>
+</tbody>
+</table>
+<p class="tnote">The small items that came back empty cover too few pixels at DA3’s 504 px resolution to pass the 500-pixel minimum.</p>
+</div>
+
+<h3>4.4&nbsp;&nbsp;Iteration 4: A New Mesh Generator, then Larger Scenes</h3>
+
+<p><span class="run">Observed.</span> After iteration 2 fixed scale, the mesh generator was the one stage never compared against an alternative. TRELLIS sees only masked crops of the object. SAM 3D Objects takes the whole photo, the mask and a depth map, and predicts a size and position as well as a shape.</p>
+<p><span class="run">Changed.</span> The mesh stage now calls SAM 3D on the one photo where the object’s mask is largest. Two options were tested: trusting SAM 3D’s own size and position, and keeping only its mesh and running RoomFit’s scale-and-place stage.</p>
+<p><span class="run">Re-evaluated against tape.</span> SAM 3D’s own size made both office chairs in the hallway 30% and 36% too tall and sank them 20 to 23 cm into the floor. With RoomFit’s stage every chair is within 8% and within 1 cm of the floor (Table 5). SAM 3D with RoomFit’s scaling improves on TRELLIS in every scene, so it became the default. The exception in the other direction is Plants B, where two plant clouds are cut short and the scale follows the cloud.</p>
+
+<div class="tablewrap">
+<p class="tcap"><b>Table 5.</b> Iteration 4. Mean absolute height error against tape, per scene.</p>
+<table class="nb1">
+<thead><tr><th>Scene</th><th class="num">SAM 3D with its own size</th><th class="num">SAM 3D + RoomFit scaling</th><th class="num">TRELLIS + RoomFit scaling</th></tr></thead>
+<tbody>
+<tr><td>Hallway, 5 chairs</td><td class="num">15.0%</td><td class="num"><b>3.7%</b></td><td class="num">10.2%</td></tr>
+<tr><td>Second chair scene, 3 chairs</td><td class="num">26.1%</td><td class="num"><b>4.6%</b></td><td class="num">20.2%</td></tr>
+<tr><td>Plants A, 3 plants</td><td class="num">28.6%</td><td class="num"><b>11.4%</b></td><td class="num">22.3%</td></tr>
+<tr><td>Plants B, 4 plants</td><td class="num"><b>8.1%</b></td><td class="num">13.7%</td><td class="num">25.4%</td></tr>
+</tbody>
+</table>
+</div>
+
+<p><span class="run">Scene extension.</span> With the VLM inventory and SAM 3D meshes, the pipeline ran on two spaces far larger than the hallway, each captured as a phone video from which the sharpest frames at even spacing were kept. The meeting room (36 frames, 18 kinds listed) produced 54 objects, of which 43 were kept. The Pennovation floor (62 frames, 20 kinds) produced 92, of which 64 were kept. Neither has tape measurements, so both were evaluated by inspection only.</p>
+
+<figure>
+  <img src="figures/scene_extension.jpg" alt="The meeting room and the Pennovation floor">
+  <p class="fcap"><b>Figure 5.</b> The two larger scenes. Top: the meeting room. Bottom: the Pennovation floor. Columns: four input frames, DA3’s point cloud, the RoomFit scene with meshes in place, the same scene from above, and one object in a frame next to its mesh.</p>
+</figure>
+
+<p><span class="run">What the re-evaluation said next.</span> With height error inside the target, what remained was how the room looks and how it is used. The room behind the meshes was only DA3’s scattered points; the output could be viewed but not edited; and only pieces already in the room could be tried. These became iterations 5, 6 and 7.</p>
+
+<h2>5&nbsp;&nbsp;Development Iterations 5 to 7 (New in This Report)</h2>
+
+<p>The iterations are numbered in the order planned at the midterm. A first version of the editor (iteration 6) was running before the splat stage (iteration 5) was finished; both were then evaluated together, and the results below are from the final versions. Section 5.1 has two rounds: the splat as first built, and a second round made on December 11 after the first splat had been used in the editor. Unless stated otherwise, training and reconstruction ran on one Tesla V100 (32 GB) of a shared lab server, and the editor was measured in headless Chrome on an Apple M1 Pro laptop. The scripts and result files behind every number in this section are in the <span class="mono">evaluation/</span> folder of the code.</p>
+
+<h3>5.1&nbsp;&nbsp;Iteration 5: The Room as a Gaussian Splat</h3>
+
+<p><span class="run">Observed.</span> Up to the midterm the room behind the furniture meshes was DA3’s point cloud: dots of a fixed size with gaps between them, and a dark hole wherever a piece of furniture had been cut out. Next to clean meshes it does not read as a room (Figure 7, left), and when a chair is moved in the editor it leaves a chair-shaped hole in the floor and wall behind it.</p>
+
+<p><span class="run">Measured first.</span> To have a number to improve, every sixth frame of the meeting room was held out, the point cloud was built from the remaining 30 frames and rendered exactly as the editor draws it from the six held-out viewpoints, and the renders were compared with the held-out photos on room pixels only (pixels covered by furniture are excluded, since furniture is drawn as meshes). The point cloud scores 14.1 dB PSNR and 0.54 SSIM, leaves 8.6% of room pixels empty, and covers only 37.9% of the area that furniture hides in the held-out photo, which is the area exposed when that furniture is moved.</p>
+
+<p><span class="run">Diagnosed.</span> A point has no extent and no orientation, so a surface seen at a grazing angle or from close by falls apart into dots. The floor and wall behind a chair are in fact seen by other photos, but as few points. A splat addresses both: each Gaussian is a small oriented disc that is optimized so that all photos agree, and regions seen by any photo are filled.</p>
+
+<p><span class="run">Changed, step 1: a splat stage.</span> A new stage trains a 3D Gaussian splat [5] with gsplat [6] from files the earlier stages already wrote. The Gaussians start from DA3’s points, thinned on a voxel grid (about 685,000 in the meeting room). The cameras are DA3’s, used as they are. Training runs 7,000 steps at 1008 px with an L1 and SSIM image loss, a loss between rendered depth and DA3’s depth, and two small terms that keep room pixels opaque and Gaussians flat. Furniture pixels are left out of every loss and furniture points out of the starting cloud, so the splat is the room alone.</p>
+
+<p><span class="run">Evaluated, and two failures diagnosed.</span> The first version scored well from the training viewpoints but failed in two ways when inspected in the editor.</p>
+<ul>
+  <li><i>Furniture left in the room.</i> With SAM3’s masks alone, 10,907 Gaussians of the meeting-room splat lay inside the boxes of placed furniture: a faint second copy of a chair that stays behind when the chair mesh is moved. SAM3 does not find every object in every photo, and in a photo where a chair was missed its pixels were trained on as if they were room.</li>
+  <li><i>Needles.</i> On the hallway about 20% of Gaussians had a longest axis more than ten times their middle axis. Such a Gaussian matches a thin streak of one training photo, and from any other viewpoint it is a spike across the room.</li>
+</ul>
+
+<p><span class="run">Changed, step 2: masks from geometry, and shape limits.</span> A furniture pixel is now one covered by the object’s SAM3 mask, or by the object’s point cloud or placed mesh projected into that photo where the photo’s own depth agrees that the object is what is seen there. The projections cover the photos in which SAM3 missed the object. Gaussians that still end up inside a placed mesh’s box are removed at the end. A Gaussian’s longest axis is limited to five times its middle axis and to 0.1 m.</p>
+
+<p><span class="run">Changed, step 3: a clean-up that was measured and removed.</span> A third safeguard removed “floaters”, Gaussians farther than 0.10 m from every DA3 starting point. It looked reasonable and lowered hallway PSNR from 24.8 to 20.7 dB: where DA3’s depth is missing or wrong (glossy floor, thin structures), the Gaussians that training had moved to the right place were exactly the ones deleted. It is off in the final recipe.</p>
+
+<p><span class="run">Re-evaluated.</span> Table 6 compares the room backgrounds on the six held-out meeting-room frames, with the splat trained on the same 30 frames the point cloud is built from, and Figure 6 shows two of them. Training matters beyond having Gaussians at all: DA3’s points drawn as untrained Gaussians reach 15.5 dB, the trained splat 20.5 dB. The share of room pixels left empty falls from 8.6% to 1.3%, and the area behind furniture that is filled rises from 37.9% to 65.1%.</p>
+
+<div class="tablewrap">
+<p class="tcap"><b>Table 6.</b> Iteration 5. Room background against six held-out photos of the meeting room (36 frames, every sixth held out), scored on room pixels.</p>
+<table>
+<thead><tr><th>Room background</th><th class="num">PSNR</th><th class="num">SSIM</th><th class="num">Room pixels left empty</th><th class="num">Area behind furniture filled</th></tr></thead>
+<tbody>
+<tr><td>Point cloud, as the editor draws it (before)</td><td class="num">14.1 dB</td><td class="num">0.540</td><td class="num">8.6%</td><td class="num">37.9%</td></tr>
+<tr><td>DA3 points as Gaussians, no training</td><td class="num">15.5 dB</td><td class="num">0.705</td><td class="num">4.3%</td><td class="num">47.1%</td></tr>
+<tr><td><b>Trained splat, final recipe</b></td><td class="num"><b>20.5 dB</b></td><td class="num"><b>0.731</b></td><td class="num"><b>1.3%</b></td><td class="num"><b>65.1%</b></td></tr>
+</tbody>
+</table>
+</div>
+
+<figure>
+  <div class="labrow"><div>Held-out photo (furniture dimmed)</div><div>Point cloud, as the editor draws it</div><div>Trained splat</div></div>
+  <img src="figures/holdout_003.jpg" alt="Held-out view 3: photo, point cloud, splat">
+  <img src="figures/holdout_021.jpg" alt="Held-out view 21: photo, point cloud, splat" style="margin-top:4pt">
+  <p class="fcap"><b>Figure 6.</b> Two of the six held-out meeting-room frames. The furniture is dimmed in the photo because it is excluded from the score; in the renders the dark areas are empty. The splat fills the floor and the lower wall that the furniture hides in this photo, using the photos that do see them. Top row: point cloud 15.8 dB, splat 21.6 dB. Bottom row: 13.2 dB and 22.9 dB.</p>
+</figure>
+
+<p>Table 7 removes one ingredient at a time on the same held-out frames. PSNR on room pixels barely moves, which is itself a finding: the masks and the shape limits do not buy fidelity from the photographed viewpoints. What they change is what the editor needs. Without furniture masks the splat contains 172,744 Gaussians of furniture; with SAM3’s masks alone, 10,907; with the geometric masks, 1,776, which are then removed. Without shape limits 5.3% of Gaussians are needles in the meeting room and 19.9% on the hallway, where the limits also raise PSNR from 23.8 to 24.8 dB.</p>
+
+<div class="tablewrap">
+<p class="tcap"><b>Table 7.</b> Iteration 5 ablations on the six held-out meeting-room frames.</p>
+<table>
+<thead><tr><th>Variant</th><th class="num">PSNR</th><th class="num">SSIM</th><th class="num">Gaussians inside furniture boxes</th><th class="num">Needles</th></tr></thead>
+<tbody>
+<tr><td><b>Final recipe</b></td><td class="num">20.46 dB</td><td class="num">0.731</td><td class="num">1,776</td><td class="num">0.0%</td></tr>
+<tr><td>No depth loss</td><td class="num">20.42 dB</td><td class="num">0.728</td><td class="num">–</td><td class="num">–</td></tr>
+<tr><td>No shape limits</td><td class="num">20.46 dB</td><td class="num">0.728</td><td class="num">–</td><td class="num">5.3%</td></tr>
+<tr><td>SAM3 masks only (no geometric masks)</td><td class="num">20.44 dB</td><td class="num">0.732</td><td class="num">10,907</td><td class="num">–</td></tr>
+<tr><td>No furniture masks</td><td class="num">20.30 dB</td><td class="num">0.733</td><td class="num">172,744</td><td class="num">–</td></tr>
+</tbody>
+</table>
+<p class="tnote">A needle is a Gaussian whose longest axis is more than ten times its middle axis. Dashes mark values not recorded for that variant.</p>
+</div>
+
+<p>Table 8 gives the splats shipped in the editor bundles, which are trained on all photos. The stage adds 154 s to the hallway run and 240 s to the meeting room, of which about 140 s is training.</p>
+
+<div class="tablewrap">
+<p class="tcap"><b>Table 8.</b> Iteration 5. The splats used in the editor, trained on all photos and scored on training photos, with the held-out row of Table 6 repeated for comparison.</p>
+<table class="small nb1">
+<thead><tr><th>Scene</th><th>Scored on</th><th class="num">Point cloud<br>PSNR / SSIM</th><th class="num">Splat<br>PSNR / SSIM</th><th class="num">Room pixels<br>left empty</th><th class="num">Gaussians</th><th class="num">Training /<br>stage time</th></tr></thead>
+<tbody>
+<tr><td>Meeting room, 36 frames</td><td>6 held-out frames</td><td class="num">14.1 dB / 0.54</td><td class="num">20.5 dB / 0.73</td><td class="num">8.6% → 1.3%</td><td class="num">997,020</td><td class="num">147 s / 314 s</td></tr>
+<tr><td>Meeting room, 36 frames</td><td>8 training frames</td><td class="num">15.3 dB / 0.62</td><td class="num">26.1 dB / 0.92</td><td class="num">3.7% → 0.0%</td><td class="num">875,223</td><td class="num">137 s / 240 s</td></tr>
+<tr><td>Hallway, 7 photos</td><td>7 training photos</td><td class="num">11.8 dB / 0.54</td><td class="num">24.8 dB / 0.95</td><td class="num">18.1% → 1.7%</td><td class="num">654,899</td><td class="num">140 s / 154 s</td></tr>
+</tbody>
+</table>
+<p class="tnote">The hallway has no held-out row: with seven wide-baseline photos, a photo left out sees mostly surfaces that no other photo sees, so leave-one-out there measures missing coverage and not the method.</p>
+</div>
+
+<p><span class="run">Changed, step 4: how the editor draws the splat.</span> The numbers above are all from photographed viewpoints. The editor’s default view is from above and outside the room, where no photo was taken, and there the first splat was unusable: walls seen from behind blocked the view into the room, and Gaussians seen edge-on turned into streaks. A count of how many photos see each Gaussian explained why the hallway is much worse than the meeting room: on the hallway 64% of Gaussians are seen by one photo only and 33% by two, while in the meeting room 79% are seen by six or more. A Gaussian seen by one photo is constrained only along that photo’s rays. The training stage therefore now saves, for each Gaussian, its surface normal and the mean direction to the cameras that saw it, and the editor’s renderer (written for this project in three.js [10], with its own shader) hides a Gaussian seen from behind its surface, fades one seen edge-on, uses the viewing direction in place of the normal for the 21% (meeting room) to 55% (hallway) of Gaussians that the photos saw only at a grazing angle, and fades long thin streaks on screen. One checkbox turns all of this off.</p>
+
+<figure>
+  <div class="grid g2" style="width:86%; margin:0 auto;">
+    <div class="crop wide"><img src="figures/meeting_photo15_points.jpg" alt="Point cloud from a photo viewpoint"></div>
+    <div class="crop wide"><img src="figures/meeting_photo15_first.jpg" alt="First splat from the same viewpoint"></div>
+    <div class="crop wide"><img src="figures/meeting_3d_points.jpg" alt="Point cloud overview"></div>
+    <div class="crop wide"><img src="figures/meeting_3d_first.jpg" alt="First splat, overview"></div>
+  </div>
+  <div class="grid g2" style="width:86%; margin:0 auto;"><div class="lab">Before: point cloud</div><div class="lab">After: Gaussian splat (first round)</div></div>
+  <p class="fcap"><b>Figure 7.</b> The meeting room in the editor after the first round, with the same furniture meshes over the two backgrounds. Top: from the position of one input photo. Bottom: the overview, a viewpoint no photo was taken from. In the overview the near walls are hidden so the room can be seen into; some debris remains along the right-hand side and in the foreground.</p>
+</figure>
+
+<figure>
+  <div class="grid g3" style="width:90%; margin:0 auto;">
+    <div><div class="crop wide2"><img src="figures/hallway_photo1_points.jpg" alt="Hallway, point cloud from a photo viewpoint"></div><div class="lab">Point cloud, photo viewpoint</div></div>
+    <div><div class="crop wide2"><img src="figures/hallway_photo1_first.jpg" alt="Hallway, splat from a photo viewpoint"></div><div class="lab">Splat, same viewpoint</div></div>
+    <div><div class="crop wide2"><img src="figures/hallway_3d_first.jpg" alt="Hallway, splat overview"></div><div class="lab">Splat, overview</div></div>
+  </div>
+  <p class="fcap"><b>Figure 8.</b> The hallway after the first round, seven photos. From a photographed viewpoint the splat closes the gaps in the floor and walls. From above, where most Gaussians were seen by a single photo, it breaks up; the flat tan area is the editor’s floor, drawn where the photos saw floor.</p>
+</figure>
+
+<p><span class="run">Re-evaluated in the editor.</span> With the splat as background the editor runs at 60 frames per second on the hallway and 45 on the meeting room. From photographed viewpoints the walls, floor and whiteboard read as surfaces (Figure 7, top). When a piece is moved, the floor under it is there.</p>
+
+<p><span class="run">Limits found in the first round.</span> Two limits remained, and at this point both were attributed to the input and not to the method (the second round below corrects the first of these). First, away from the photographed path the splat still breaks up, most on the hallway (Figure 8, right): seven photos do not constrain it there. Second, the splat is trained on DA3’s cameras as they are; where DA3’s depths disagree between photos, the geometric masks miss part of a piece and a faint ghost of it can remain. The point cloud is kept as a one-key alternative (<span class="mono">B</span>), and the Pennovation floor (154 frames) has not been given a splat.</p>
+
+<!-- round2 start -->
+<h4>Second round on the splat (December 11)</h4>
+
+<p><span class="run">Observed.</span> The first splat was then used in the editor for a day, and it did not look good enough. From above, every wall and the floor were covered in short streaks that stood out of the surface like fur (Figure 7, bottom right; Figure 9), the wall nearest the camera could not be hidden cleanly, and from photographed viewpoints the walls were smeared (Figure 7, top right: the wall plates and the door frame). The hallway from above was not a room at all (Figure 8, right).</p>
+
+<p><span class="run">Measured.</span> Three measurements were made on the first meeting-room splat before anything was changed.</p>
+<ul>
+  <li><i>The surfaces are thick.</i> Planes were fitted to the floor and walls with RANSAC and each Gaussian’s distance to its plane was taken. The floor is a layer with a standard deviation of 2.7 cm and the walls 4 to 5 cm, so each surface is a slab 6 to 10 cm thick, and the median Gaussian lies 2.7 cm from its plane.</li>
+  <li><i>The Gaussians do not lie in the surface.</i> Only about 10% of them have their flat side within 20° of the plane they belong to. Directions chosen at random would give 6%.</li>
+  <li><i>The photos are far apart.</i> The 36 frames were taken from a video; the nearest training frame to a held-out frame is 36 to 47 video frames away. DA3’s cameras for the same frame differ by 4.8 cm between two runs of DA3 after one similarity fit, and the phone changed exposure during the video.</li>
+</ul>
+
+<p><span class="run">Diagnosed.</span> DA3’s depth maps disagree with one another by a few centimeters, so the Gaussians start in a slab and not on a surface, and nothing in the image loss moves them out of it: from the photographed viewpoints a thick layer of Gaussians in any orientation reproduces a wall as well as a thin sheet does. Seen from above, the same layer is seen edge-on and every Gaussian that does not lie in the wall is a streak. The editor’s rule for hiding walls seen from behind needs a normal per Gaussian, and these normals were close to random. The smearing from photographed viewpoints has a different cause: too few photos, and cameras and exposure that are slightly wrong, so that the splat averages views that do not agree. The first-round conclusion that the remaining faults “come from the input” was therefore only partly right. More photos help, but the thickness and the random orientation are faults of the method and were fixed in the method.</p>
+
+<p><span class="run">Changed, step 5: more frames, and cameras and color corrected during training.</span> A script picks 114 more sharp frames from the same video (150 in total, the original 36 kept), DA3 is run on all of them, and the new cameras are moved into the frame of the 36-photo reconstruction so that the furniture pieces and their placement are unchanged. During training each camera receives a small learned correction and each photo a learned color gain and offset; the cameras move by 2.3 cm and 0.55° on average. Training runs 20,000 steps.</p>
+
+<p><span class="run">Changed, step 6: flat Gaussians.</span> The Gaussians are now discs with two axes and a normal, rendered as in 2D Gaussian splatting [11] (gsplat’s implementation), in place of ellipsoids. A disc cannot stand out of its surface along its own normal, and its normal is defined exactly.</p>
+
+<p><span class="run">Changed, step 7: planes.</span> Flat discs alone were not enough: trained freely they still filled the same slab in every orientation (in a run on 120 of the frames, the median Gaussian lay 2.7 cm from its plane and 9% of normals were within 20° of the plane’s). The large flat surfaces of the room are therefore found once, with RANSAC on DA3’s points (10 planes covering 105 m² in the meeting room, 7 covering 30 m² in the hallway). A Gaussian that starts within 10 cm of a plane is tied to it: after every training step it is moved back to within 3 cm of the plane and turned so that its normal is the plane’s normal. Training still decides its position within the plane, its size, color and opacity. Gaussians away from every plane (door frames, blinds, clutter left in the room) are trained as before.</p>
+
+<p><span class="run">Changed, step 8: surface that no photo saw.</span> Floor under a table that was never moved, and wall behind a cabinet, are in no photo, and a moved piece left a hole there. On each plane the gaps in the trained Gaussians are found on a 2.5 cm grid; a gap that no training photo could have seen is filled with Gaussians colored by inpainting from its border [12], and a gap that some photo did see is left as trained. This fills 9.3 m² in the meeting room and 5.2 m² in the hallway. The fill is a guess at the color and carries no texture.</p>
+
+<p><span class="run">A mistake caught by the evaluation.</span> The first version of step 8 filled every gap near trained surface, without asking whether a photo had seen it. On the complete meeting-room run it painted 37.9 m² of flat color, 63% of it over surface that was already textured, and the score on the training photos was 22.2 dB, against 26.8 dB for the same run with steps 5 and 6 only. The same run also found two parallel planes 6 cm apart on several walls and built each wall twice. Both were visible only because every production run is scored against its own training photos; the fill rule and the plane detector were changed (planes closer than 12 cm are merged) and the run repeated. As in step 3, a step that looked reasonable had to be measured before it was kept.</p>
+
+<p><span class="run">Step 7 was tuned on the same score.</span> Holding Gaussians exactly on the plane cost 1.7 dB on the training photos against no planes (24.2 against 25.9 dB at 5,000 steps), because real walls are not exactly planar and DA3’s planes are not exactly where the walls are. A band of ±1.5 cm cost 1.3 dB and ±3 cm cost 1.1 dB, with every normal still on the plane’s normal and a median distance of 1.2 cm. The ±3 cm band was kept.</p>
+
+<p><span class="run">Re-evaluated in the editor.</span> Both scenes in the editor now use the final recipe trained on all photos (Table 9 gives the measurements). From a photographed viewpoint the meeting-room walls are sharp and the wall plates, whiteboard and door frame are legible (Figure 9, top row). From above the floor is one sheet and the walls are thin and upright; the wall nearest the camera is hidden cleanly because every normal on a plane is now exact. The hallway, which had been set aside in the first round as a problem of the input, improves the most: its walls are sheets where they were clouds of streaks (Figure 9, bottom row), the area behind furniture that is filled rises from 81% to 94%, and its score on its seven photos rises from 24.8 to 27.0 dB. No frames were added there; there is no video, and the change is steps 5 to 8 alone.</p>
+
+<figure>
+  <div class="grid g3">
+    <div class="crop wide"><img src="figures/meeting_photo15_points.jpg" alt="Meeting room, point cloud, photo viewpoint"></div>
+    <div class="crop wide"><img src="figures/meeting_photo15_first.jpg" alt="Meeting room, first splat, photo viewpoint"></div>
+    <div class="crop wide"><img src="figures/meeting_photo15_splat.jpg" alt="Meeting room, final splat, photo viewpoint"></div>
+    <div class="crop wide"><img src="figures/meeting_3d_points.jpg" alt="Meeting room, point cloud, overview"></div>
+    <div class="crop wide"><img src="figures/meeting_3d_first.jpg" alt="Meeting room, first splat, overview"></div>
+    <div class="crop wide"><img src="figures/meeting_3d_splat.jpg" alt="Meeting room, final splat, overview"></div>
+    <div class="crop wide"><img src="figures/hallway_3d_points.jpg" alt="Hallway, point cloud, overview"></div>
+    <div class="crop wide"><img src="figures/hallway_3d_first.jpg" alt="Hallway, first splat, overview"></div>
+    <div class="crop wide"><img src="figures/hallway_3d_splat.jpg" alt="Hallway, final splat, overview"></div>
+  </div>
+  <div class="grid g3"><div class="lab">Point cloud</div><div class="lab">First splat</div><div class="lab">Final splat</div></div>
+  <p class="fcap"><b>Figure 9.</b> The editor with the three room backgrounds and the same furniture meshes. Top: the meeting room from the position of one input photo. Middle: the meeting room in the editor’s overview. Bottom: the hallway in the overview. In the final splat the walls are thin sheets and the near walls are hidden cleanly; the right-hand wall of the meeting room, which is glass and blinds seen at a grazing angle, is still smeared, and the flat patches on the hallway floor are surface that no photo saw, filled with one color.</p>
+</figure>
+
+
+
+<div class="tablewrap">
+<p class="tcap"><b>Table 9.</b> Second round. The splats in the editor, trained on all photos and scored on training photos (room pixels).</p>
+<table class="small nb1">
+<thead><tr><th>Scene</th><th>Recipe</th><th class="num">Photos</th><th class="num">PSNR / SSIM</th><th class="num">Area behind<br>furniture filled</th><th class="num">Gaussians</th><th class="num">Training /<br>stage time</th></tr></thead>
+<tbody>
+<tr><td>Meeting room</td><td>First</td><td class="num">36</td><td class="num">26.1 dB / 0.92</td><td class="num">71.5%</td><td class="num">875,223</td><td class="num">137 s / 240 s</td></tr>
+<tr><td>Meeting room</td><td>Steps 5 and 6 added</td><td class="num">150</td><td class="num">26.8 dB / 0.91</td><td class="num">85.7%</td><td class="num">1,010,868</td><td class="num">1,211 s / 1,431 s</td></tr>
+<tr><td>Meeting room</td><td><b>Final</b></td><td class="num">150</td><td class="num">25.7 dB / 0.90</td><td class="num">91.5%</td><td class="num">1,072,460</td><td class="num">1,349 s / 1,786 s</td></tr>
+<tr class="rule"><td>Hallway</td><td>First</td><td class="num">7</td><td class="num">24.8 dB / 0.95</td><td class="num">80.9%</td><td class="num">654,899</td><td class="num">140 s / 154 s</td></tr>
+<tr><td>Hallway</td><td><b>Final</b></td><td class="num">7</td><td class="num">27.0 dB / 0.97</td><td class="num">93.5%</td><td class="num">708,394</td><td class="num">330 s / 358 s</td></tr>
+</tbody>
+</table>
+<p class="tnote">The first meeting-room row is scored on 8 of its 36 training frames and the other two on 8 of the 150, so only the last two meeting-room rows compare directly. The hallway rows are scored on the same seven photos. Stage time includes preparing the masks and the scoring.</p>
+</div>
+
+<p><span class="run">Limits that remain.</span> Four are known. First, the plane constraint costs fidelity from photographed viewpoints: about 1 dB on the training photos against the same recipe without planes (Table 9: 25.7 against 26.8 dB). The trade was accepted because the editor is used from above, but it is a trade. Second, only planar surfaces are helped. Blinds, the glass wall, door frames and anything else that is not one of the fitted planes are trained as before, and streaks remain there (the right-hand wall of the meeting room in Figure 9). Third, filled surface is a flat color, visible as a patch when the piece that hid it is moved. Fourth, the cost: training the meeting room takes 22 minutes in place of 2.3, the bundle’s splat grows from 38.5 to 47.2 MB, and the editor draws that scene at 33 frames per second in place of 45. The meeting-room recipe also needs the video the photos came from; a scene with photos only, like the hallway, gets steps 5 to 8 without the added frames. The one-command pipeline still runs the first recipe by default; the final recipe is run with the flags given in the code’s README. The Pennovation floor has still not been given a splat.</p>
+<!-- round2 end -->
+
+
+<h3>5.2&nbsp;&nbsp;Iteration 6: A Browser Editor</h3>
+
+<p><span class="run">Observed.</span> The project’s stated output is an <i>editable</i> copy, but at the midterm the output was a GLB file opened in a desktop viewer built on Open3D [9]. That viewer could list pieces, show and hide them and label their heights. It could not move anything. It also had to be installed, and it thinned every mesh to 60,000 triangles each time a scene was opened, which took about ten minutes for the Pennovation floor.</p>
+
+<p><span class="run">Diagnosed.</span> Two causes, both in what the pipeline exported and not in the viewer’s interface. The scene file stored every mesh already transformed into world coordinates, so a piece had no pose that an editor could change. And the meshes were shipped at SAM 3D’s full resolution, on average 0.3 to 0.6 million triangles per piece (78 million in total for the Pennovation floor), with the thinning left to load time.</p>
+
+<figure>
+  <img src="figures/it6_c_3d_moved.jpg" alt="The editor with a table moved and turned" style="width:90%; margin:0 auto;">
+  <p class="fcap"><b>Figure 10.</b> The editor on the meeting room. Table 3 has been moved 0.45 m and turned 90°. The inspector on the right gives its size and pose, notes that the eraser and wipes container on it moved with it, and warns that its box now overlaps two chairs. Left: every piece, grouped by kind, with its height. Bottom: the input photos, each a viewpoint.</p>
+</figure>
+
+<p><span class="run">Changed.</span> A new final stage writes an editor bundle, and a browser editor replaces the desktop viewer.</p>
+<ul>
+  <li><i>Bundle.</i> Each mesh is thinned once, at export, to at most 30,000 triangles and stored about a pivot at the center of its base in the leveled, metric frame. A piece’s pose is then one floor position and one angle: <b>x</b><sub>world</sub> = <i>R<sub>y</sub></i>(yaw) <b>x</b><sub>local</sub> + <b>p</b>, with +<i>y</i> up and the floor at 0. The bundle also holds the room cloud, the splat, the camera of every photo and a few photos.</li>
+  <li><i>Editing.</i> A piece is selected by clicking it or its name. Dragging slides it along the floor; a handle or Shift-drag turns it. Pieces can be duplicated, hidden, removed and restored, with undo and redo. Position and rotation can also be typed. Small objects that rest on a table or cabinet move and turn with it; a piece moved off a table drops to the floor.</li>
+  <li><i>Reading the room.</i> The inspector shows each piece’s width, depth and height in meters and inches. A measure tool gives the distance between two clicked points. A top view serves as a floor plan, and clicking an input photo moves the camera to where that photo was taken. A warning appears when the box of the selected piece overlaps another piece. One key switches between the room as captured and the user’s layout.</li>
+  <li><i>Output.</i> The layout is saved next to the scene and reloaded on the next visit, and the edited furniture can be exported as one GLB file.</li>
+</ul>
+
+
+<figure>
+  <div class="grid g2">
+    <div><div class="crop top"><img src="figures/it6_a_top_captured.jpg" alt="Top view as captured"></div><div class="lab">Top view, as captured</div></div>
+    <div><div class="crop top"><img src="figures/it6_b_top_moved.jpg" alt="Top view after the edit"></div><div class="lab">Top view, Table 3 moved and turned</div></div>
+  </div>
+  <p class="fcap"><b>Figure 11.</b> The top view as a floor plan, before and after the edit of Figure 10.</p>
+</figure>
+
+<p><span class="run">Re-evaluated: speed.</span> Table 10 gives the measurements for the three scenes. The Pennovation floor, which took about ten minutes to open in the desktop viewer, loads in 1.9 s, because the thinning now happens once at export (29 s, 31 s and 106 s for the three scenes). Its 125 meshes go from 78.5 million triangles to 3.75 million. All three scenes draw at the display’s 60 frames per second over the point cloud; finding the piece under a click among 125 meshes takes 6 ms.</p>
+
+<div class="tablewrap">
+<p class="tcap"><b>Table 10.</b> Iteration 6. Editor bundles and performance (headless Chrome, Apple M1 Pro, files served from the same machine), with the final splats of Section 5.1.</p>
+<table class="small nb1">
+<thead><tr><th>Scene</th><th class="num">Pieces</th><th class="num">Triangles<br>from SAM 3D</th><th class="num">Triangles<br>in bundle</th><th class="num">Bundle: cloud /<br>meshes / splat</th><th class="num">Load</th><th class="num">Frames per second,<br>cloud / splat</th></tr></thead>
+<tbody>
+<tr><td>Hallway</td><td class="num">5</td><td class="num">1,545,172</td><td class="num">150,000</td><td class="num">12.1 / 2.9 / 31.2 MB</td><td class="num">0.4 s</td><td class="num">60 / 60</td></tr>
+<tr><td class="nb">Meeting room</td><td class="num">43</td><td class="num">18,778,112</td><td class="num">1,290,000</td><td class="num">25.2 / 25.2 / 47.2 MB</td><td class="num">1.0 s</td><td class="num">60 / 33</td></tr>
+<tr><td class="nb">Pennovation floor</td><td class="num">125</td><td class="num">78,465,348</td><td class="num">3,749,998</td><td class="num">29.4 / 73.1 / – MB</td><td class="num">1.9 s</td><td class="num">60 / –</td></tr>
+</tbody>
+</table>
+</div>
+
+<p><span class="run">Re-evaluated: behavior.</span> A script drives the editor in a real browser through the operations a user performs and checks the scene state after each one: typing a new X position moves the piece and changes nothing else; undo puts it back and redo moves it again; a table carries what rests on it when moved and when turned; duplicate adds a piece and remove takes it away; and the saved layout is identical when saved twice. All checks pass on all three scenes (7 on the hallway, which has no tabletop objects, and 8 on each of the other two).</p>
+
+<p><span class="run">Failures found and fixed.</span> The checks and first use each found defects that looking at screenshots had not.</p>
+<ul>
+  <li>Typing one coordinate in the inspector silently rounded the piece’s other coordinates and its rotation to the two decimals shown on screen. Editing any one field could therefore shift a piece by up to half a centimeter. The scripted check “changes nothing else” caught it; each field now changes only its own value.</li>
+  <li>The floor was first drawn as one rectangle under the whole scene, which made holes in the reconstruction look like solid floor and hid where the photos had not looked. It is now drawn only over the cells where the photos saw floor.</li>
+  <li>On the Pennovation floor, which spans 33 by 37 m, one fixed point size did not work at every viewing distance; the on-screen point size is now clamped between a minimum and a maximum. The overview camera distance and the field of view used for photo viewpoints were also corrected after first use.</li>
+  <li>Undo and redo of a duplication did not restore the scene exactly; a copy now carries an explicit “absent” state, so it disappears when its creation is undone and returns on redo.</li>
+</ul>
+
+<p><span class="run">Accuracy as shown to the user.</span> The hallway was rebuilt from its seven photos by the single command with the final recipe; the VLM returned the one prompt “chair” and the pipeline built exactly five chairs. The heights the editor displays are within 9.6% of tape for every chair (Table 11). Width is worse: the largest horizontal dimension is 15 to 42% over tape, 28% on average. Iteration 7 returns to the cause.</p>
+
+<div class="tablewrap">
+<p class="tcap"><b>Table 11.</b> The hallway rebuilt end to end with the final recipe, as displayed in the editor. Tape height is 0.914 m for every chair.</p>
+<table class="nb1">
+<thead><tr><th>Piece</th><th class="num">Mesh height</th><th class="num">Error against tape</th><th class="num">Base above floor</th></tr></thead>
+<tbody>
+<tr><td>Chair 1</td><td class="num">0.910 m</td><td class="num">−0.5%</td><td class="num">+0.8 cm</td></tr>
+<tr><td>Chair 2</td><td class="num">0.827 m</td><td class="num">−9.6%</td><td class="num">+1.0 cm</td></tr>
+<tr><td>Chair 3 (one photo, no legs in its cloud)</td><td class="num">0.897 m</td><td class="num">−1.9%</td><td class="num">−0.5 cm</td></tr>
+<tr><td>Chair 4</td><td class="num">0.851 m</td><td class="num">−7.0%</td><td class="num">−3.2 cm</td></tr>
+<tr><td>Chair 5</td><td class="num">0.868 m</td><td class="num">−5.1%</td><td class="num">+0.2 cm</td></tr>
+<tr class="rule"><td><b>Mean absolute error</b></td><td class="num"></td><td class="num"><b>4.8%</b></td><td class="num"></td></tr>
+</tbody>
+</table>
+</div>
+
+<p><span class="run">What the re-evaluation said next.</span> With pieces movable, the first thing a user tries is the question the proposal started from: would a different piece fit here? The editor could only rearrange what was already in the room, and its only warning compared boxes of pieces with each other, so a sofa pushed halfway through a wall raised no objection. That set iteration 7.</p>
+
+<h3>5.3&nbsp;&nbsp;Iteration 7: Adding a Piece That Is Not in the Room</h3>
+
+<p><span class="run">Observed.</span> A layout tool that cannot bring in a new piece answers only half of the audience’s question. Two things were missing: a way to get a new piece into the room at its real size, and an answer to whether it fits where it is put.</p>
+
+<p><span class="run">Scope.</span> A new piece comes from one of two sources. Any piece of any other RoomFit scene is already metric, so the catalog of every reconstructed scene is available in every room. And any mesh file, for example the output of an image-to-3D model or a retailer’s 3D model, is imported with one real dimension typed in, such as the height on a product page. Generating the mesh from a single store photo inside RoomFit, the proposal’s original input, is left as future work; the import path is what such a mesh would go through.</p>
+
+<figure>
+  <img src="figures/add_panel.jpg" alt="The Add a piece panel" style="width:70%; margin:0 auto;">
+  <p class="fcap"><b>Figure 12.</b> Adding a piece. The panel lists the pieces of another scene (here the sofas of the Pennovation floor, with width × depth × height in meters) and imports a mesh file given one real dimension and the file’s up axis.</p>
+</figure>
+
+<h4>Part A: bringing a mesh in at true size</h4>
+
+<p><span class="run">Diagnosed.</span> A mesh file “as found” is wrong in four independent ways for an editor that assumes meters, +<i>y</i> up, a pivot on the floor and a box aligned with the piece: its units are arbitrary, its up axis may be <i>z</i>, its origin is wherever the author left it, and it may be turned by any angle about the vertical. To measure each, the raw SAM 3D meshes of the five tape-measured hallway chairs were written out in four ways a file can arrive (as generated; turned 30°; <i>z</i>-up; in centimeters with the origin elsewhere), giving 20 test files.</p>
+
+<p><span class="run">Changed.</span> The importer applies four steps: turn the file’s up axis to +<i>y</i>; scale uniformly so that the typed dimension is exact; move the pivot to the center of the base; and turn the piece so that the minimum-area rectangle around its footprint is axis-aligned, so that the editor’s box hugs it. The mesh is then thinned to 30,000 triangles and stored in a library that every scene can use. In the editor, a panel lists the pieces of every scene and of the library with their sizes (Figure 12); the chosen piece follows the pointer over the floor and is put down with a click.</p>
+
+<p><span class="run">Re-evaluated.</span> Table 12 switches the importer’s steps on one at a time over the 20 files. Each step removes the error it is aimed at and no other. With all four, every file comes in at exactly the typed height, standing on the floor, with a tight box. The end-to-end check in the browser passes 10 of 10 steps: a sofa taken from the Pennovation floor keeps its size (1.32 × 0.60 × 0.76 m) in the meeting room and stands on its floor; a raw SAM 3D chair imported with “36 in” typed comes in 0.914 m tall in 1.1 s; undo and redo work on added pieces; and a saved layout reloads with both added pieces in place.</p>
+
+<div class="tablewrap">
+<p class="tcap"><b>Table 12.</b> Iteration 7, part A. The importer’s steps switched on one at a time over 20 test files (five chairs, four file variants). Each entry is the mean over the five chairs; the base column gives the range over the variants.</p>
+<table class="nb1">
+<thead><tr><th rowspan="2">Steps applied</th><th class="c" colspan="4" style="border-bottom:0.4pt solid #000">Height error against tape, by file variant</th><th class="num" rowspan="2">Base off<br>the floor</th><th class="num" rowspan="2">Box larger than<br>footprint (turned file)</th></tr>
+<tr><th class="num">as generated</th><th class="num">turned 30°</th><th class="num"><i>z</i>-up</th><th class="num">cm, origin moved</th></tr></thead>
+<tbody>
+<tr><td>File as it is</td><td class="num">9.2%</td><td class="num">9.2%</td><td class="num">24.0%</td><td class="num">&gt; 100×</td><td class="num">0.35 to 50 m</td><td class="num">+43.7%</td></tr>
+<tr><td>+ up axis</td><td class="num">9.2%</td><td class="num">9.2%</td><td class="num">9.2%</td><td class="num">&gt; 100×</td><td class="num">0.50 to 50 m</td><td class="num">+43.7%</td></tr>
+<tr><td>+ typed height</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="num">0.46 m</td><td class="num">+43.7%</td></tr>
+<tr><td>+ pivot at the base center</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="num">0.00 m</td><td class="num">+43.7%</td></tr>
+<tr><td><b>+ heading (all steps)</b></td><td class="num"><b>0.0%</b></td><td class="num"><b>0.0%</b></td><td class="num"><b>0.0%</b></td><td class="num"><b>0.0%</b></td><td class="num"><b>0.00 m</b></td><td class="num"><b>0.0%</b></td></tr>
+</tbody>
+</table>
+</div>
+
+<p><span class="run">A finding about width.</span> The same test separates two possible causes of the width error reported in iteration 6. When each chair’s mesh is scaled by its <i>tape</i> height, so that scale is exact by construction, its width is still 20 to 47% over tape (29% on average), almost the same as the 28% obtained with RoomFit’s automatic scale. The width error therefore comes from the proportions of the generated mesh and not from the scale stage. An imported piece is exact in the dimension that was typed and only as good as the mesh’s proportions in the other two.</p>
+
+
+<h4>Part B: does it fit?</h4>
+
+<p><span class="run">First version.</span> The room’s point cloud, with the furniture removed, is turned into an occupancy grid of 5 cm cells in eight 25 cm height bands starting 15 cm above the floor; a cell with at least three points is solid. A piece “runs into the room” if its bounding box covers solid cells.</p>
+
+<p><span class="run">Evaluated and diagnosed.</span> Ground truth for a fit check is scarce, but three facts are known without measuring anything: every piece fits where it was photographed; nothing fits inside a wall; and the floor under each photo position is free, because someone stood there. On the first of these the box test failed badly. It reported that 53 of the 173 captured pieces (1 of 5, 15 of 43 and 37 of 125 in the three scenes) did not fit where they actually stand. Screenshots of the flagged pieces with the solid cells drawn showed two causes. A chair’s box has empty corners, and a curtain or wall legitimately passes through them. And the piece’s own points that the mask had missed, such as the feet of a chair, were still in the room cloud and counted against it.</p>
+
+<p><span class="run">Changed.</span> The test now uses the piece’s shape and not its box: the cells its own surface occupies, moved 4 cm inward, are compared with the room’s solid cells, and at least six must collide. At load time each captured piece clears the solid cells that it itself occupies, so that leftover points of a piece do not block that piece or whatever replaces it. The inspector reports one of three things for the selected piece: that its box overlaps a named piece; that it runs into a wall or a fixed part of the room; or that it fits, with its clearance to the nearest wall or fixture and to the nearest piece.</p>
+
+<p><span class="run">Re-evaluated.</span> Table 13 gives the three tests for both versions. False alarms on captured pieces fall from 53 to 0 of 173. That zero is by construction, since each piece clears its own cells, so the test that matters is whether the check kept its teeth: a chair-sized piece centered on a wall at 300 places and four headings per scene is still rejected in 3,590 of 3,600 placements. Under the 197 photo positions the grid has no solid cell within 0.10 m.</p>
+
+<div class="tablewrap">
+<p class="tcap"><b>Table 13.</b> Iteration 7, part B. The fit check against three facts known without measurement.</p>
+<table class="small">
+<thead><tr><th>Test</th><th class="num">Hallway</th><th class="num">Meeting room</th><th class="num">Pennovation floor</th><th class="num">All</th></tr></thead>
+<tbody>
+<tr><td>Captured pieces wrongly reported as not fitting, first version (box)</td><td class="num">1 of 5</td><td class="num">15 of 43</td><td class="num">37 of 125</td><td class="num">53 of 173</td></tr>
+<tr><td>Captured pieces wrongly reported as not fitting, final version (surface)</td><td class="num">0 of 5</td><td class="num">0 of 43</td><td class="num">0 of 125</td><td class="num"><b>0 of 173</b></td></tr>
+<tr class="rule"><td>Piece placed in a wall and rejected, final version</td><td class="num">1,200 of 1,200</td><td class="num">1,200 of 1,200</td><td class="num">1,190 of 1,200</td><td class="num"><b>3,590 of 3,600</b></td></tr>
+<tr><td>Photo positions with a solid cell within 0.10 m</td><td class="num">0 of 7</td><td class="num">0 of 36</td><td class="num">0 of 154</td><td class="num"><b>0 of 197</b></td></tr>
+<tr class="rule"><td>Solid cells cleared as a captured piece’s own</td><td class="num">29 of 2,103</td><td class="num">1,226 of 11,333</td><td class="num">1,648 of 52,279</td><td class="num"></td></tr>
+</tbody>
+</table>
+</div>
+
+<p><span class="run">One more failure, found by use.</span> A sofa dragged outside the photographed room was reported as fitting: there are no points there, so nothing is solid. The check cannot know what is in a place the photos never saw, and it now says so. When less than 60% of a piece’s footprint is over floor that the photos saw, the inspector reports that the piece is outside the photographed floor and that RoomFit cannot tell what is there. On pieces at their captured positions this message appears for 2 of 125 on the Pennovation floor, both at the edge of the capture, and for none in the other two scenes.</p>
+
+<p><span class="run">The check in use.</span> Figure 13 shows the task this iteration was built for: replacing chairs in the meeting room with a two-seat sofa from the Pennovation floor. The answer is informative because the room is full. Of 25,910 poses of the sofa on the photographed floor (a 5 cm grid, two headings), 11,470 clear the walls and fixtures, and only 24 also clear every piece of furniture.</p>
+
+<figure>
+  <div class="grid g3">
+    <div><div class="crop sofa"><img src="figures/swap_a_overlap.jpg" alt="Sofa over a chair"></div><div class="lab">(a) “Bounding box overlaps Chair 23.”</div></div>
+    <div><div class="crop sofa"><img src="figures/swap_b_fits.jpg" alt="Sofa fits after the chair is removed"></div><div class="lab">(b) “Fits: 0.18 m from the nearest wall or fixture, 0.04 m from Chair 24.”</div></div>
+    <div><div class="crop sofa"><img src="figures/swap_c_wall.jpg" alt="Sofa pushed into the corner"></div><div class="lab">(c) “Does not fit here: it runs into a wall or a fixed part of the room.”</div></div>
+  </div>
+  <p class="fcap"><b>Figure 13.</b> A sofa from the Pennovation floor (1.32 × 0.60 × 0.76 m) added to the meeting room, with the message the inspector gives in each state. (a) Put down where a chair stands. (b) After that chair is removed. (c) Pushed 0.9 m into the corner, where it runs into the wall.</p>
+</figure>
+
+<p><span class="run">Limits.</span> The fit check knows only what the photos saw: walls and fixtures as points, other pieces as boxes. It cannot see a radiator hidden behind furniture, and it has no tape-measured ground truth for clearances; the three tests above bound its error rates but do not measure the accuracy of the distances it reports.</p>
+
+<h3>5.4&nbsp;&nbsp;Where the Targets Stand</h3>
+
+<div class="tablewrap">
+<p class="tcap"><b>Table 14.</b> The three targets at the baseline and at the end of the project.</p>
+<table>
+<thead><tr><th style="width:21%">Target</th><th style="width:27%">Baseline</th><th>Final system</th></tr></thead>
+<tbody>
+<tr><td>1. The right pieces, nothing typed</td><td>Prompt typed by hand; 5 chairs found</td><td><b>Met on the hallway:</b> nothing typed, 5 of 5 chairs, none removed. <b>Not met at room scale:</b> “table” typed and 11 of 54 objects removed by hand in the meeting room.</td></tr>
+<tr><td>2. Height and width within 10% of tape; base within 2 cm of the floor</td><td>Height −12% to −54%; one chair 2.3 m in the air</td><td><b>Height met:</b> 4.8% mean, 9.6% worst on the hallway. <b>Base:</b> four of five chairs within 1 cm, one 3.2 cm low. <b>Width not met:</b> 15 to 42% over tape, traced to the generated mesh’s proportions.</td></tr>
+<tr><td>3. Under 5 minutes on one GPU</td><td>About 4 minutes with the typed prompt and TRELLIS</td><td><b>Not met:</b> 515 s for the hallway on one V100, and about 11 minutes with the first splat stage. Masks (148 s), meshes (170 s), placement (105 s) and the splat (about 150 s) dominate. The final splat recipe moves further from the target: 6 minutes for the hallway’s splat and 30 minutes for the meeting room’s.</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>The accuracy gains were bought with time: the VLM inventory, SAM 3D, per-object registration and the splat each added a stage, and the complete run is now more than twice the target. Two evaluations planned at the midterm were not carried out and remain open: a check with three to five other people, and tape measurements of the meeting room. All accuracy numbers at room scale are therefore from inspection, and all usability claims are from scripted checks and the author’s own use.</p>
+
+<h2>6&nbsp;&nbsp;Timeline, Milestones and Member Duties</h2>
+
+<div class="tablewrap">
+<p class="tcap"><b>Table 15.</b> Timeline of the project.</p>
+<table>
+<thead><tr><th style="width:19%">Week of</th><th>Milestone</th><th style="width:24%">Course deliverable</th></tr></thead>
+<tbody>
+<tr><td>Oct 5 and Oct 12</td><td>Baseline and iteration 1 (floating chair); filter ablation runs; desktop scene viewer; per-object registration experiment</td><td>Proposal</td></tr>
+<tr><td>Oct 19 and Oct 26</td><td>Iteration 2: leveled scoring and floor-to-top scale</td><td></td></tr>
+<tr><td>Nov 2</td><td>Iteration 4 begins: SAM 3D mesh stage, compared with TRELLIS against tape</td><td></td></tr>
+<tr><td>Nov 9</td><td>Iteration 3: VLM inventory, cross-prompt merge, box fallback; meeting room captured and run</td><td></td></tr>
+<tr><td>Nov 16</td><td>Iteration 4 completes: Pennovation floor run</td><td>Midterm report, Nov 20</td></tr>
+<tr><td>Nov 23 and Nov 30</td><td>The stages gathered behind one command with one fixed recipe; hallway rebuilt end to end. Iteration 6: editor bundle and first version of the browser editor</td><td>Final Project Day, Dec 6</td></tr>
+<tr><td>Dec 7</td><td>Iteration 5: splat stage, ablations and held-out evaluation; splat rendering in the editor. Iteration 6: scripted checks and fixes. Iteration 7: add a piece, importer, fit check. Final report, code, demo video, slides. Dec 11: second round on the splat (planes, fill, benchmark) and this revision of the report</td><td>Final report</td></tr>
+</tbody>
+</table>
+</div>
+
+<p><span class="run">Plan against outcome.</span> The midterm plan for the last three rounds was the splat background, editing in the viewer, and fixes from a user check. The first two were carried out as planned, although in the opposite order and later than planned. The user check was not run, so the last round took the item that the midterm had listed as a stretch goal, inserting a new piece, which was also what first use of the editor asked for.</p>
+
+<p><span class="run">Member duties.</span> This is a solo project. The author was responsible for every part: capture, pipeline, evaluation, the editor and the reports.</p>
+
+<h2>7&nbsp;&nbsp;Future Work</h2>
+
+<ol>
+  <li><b>Evaluate with other people and at room scale.</b> Tape-measure the meeting room, and run the check planned since the proposal with three to five people: does each piece look the right size, is it on the floor, and would you trust this view to plan a layout? This is the largest gap in the evidence.</li>
+  <li><b>Width and depth.</b> One uniform scale set from height leaves width 15 to 42% over tape, and iteration 7 showed that the cause is the mesh’s proportions. The object’s registered cloud already holds a width estimate (10.5% mean error after iteration 2); it could set a separate horizontal scale, or several photos could be given to the mesh generator in place of one.</li>
+  <li><b>From a store photo to a placed piece.</b> Run the mesh generator on a single photo of a piece that is not in the room and pass the result through the importer with one dimension from the product page. This closes the loop to the original proposal.</li>
+  <li><b>A splat that holds up away from the photos.</b> The second round fixed the flat surfaces. What is left is structure that is not a plane (blinds, glass, door frames), texture in surface that no photo saw, and the fidelity the plane constraint costs. Candidates are surfaces fitted locally in place of whole planes, a generative model that repairs rendered views, and guidance at capture time when too few photos see a surface. Train the splat for the Pennovation floor.</li>
+  <li><b>Less hand review.</b> Remove duplicates and single-photo fragments automatically, which is what keeps Target 1 from being met at room scale, and find tables without a typed prompt.</li>
+  <li><b>Runtime.</b> Bring a small scene back under five minutes: batch SAM3 prompts, replace the box fallback, run mesh generation for several objects at once, and shorten the placement search.</li>
+  <li><b>A better fit check.</b> Use piece shapes and not boxes between pieces, report walking clearance, and suggest positions where a piece fits.</li>
+</ol>
+
+<h2>8&nbsp;&nbsp;Lessons Learned</h2>
+
+<ol>
+  <li><b>A tape measure set the agenda.</b> Every iteration that moved a number started from a measurement against ground truth, and the hallway with five chairs of known height was worth more than the two large scenes without measurements. The claims in this report are weakest exactly where no ground truth was collected.</li>
+  <li><b>Fixing one error exposes the next.</b> Correct height made width worse (22% to 60%) until registration was added; a correct background made the editor’s limits obvious; a working editor made the absence of new pieces obvious. Re-evaluating after each change, and not at the end, is what ordered the work.</li>
+  <li><b>Use each pretrained model for what it is reliable at.</b> SAM 3D gives a good shape and an unusable size (15 to 29% height error with its own scale on three of the four scenes, against 4 to 11% with scale from multi-view depth). SAM3 segments well and ignores adjectives. The VLM names objects well and draws poor boxes. The system works because each model is asked only for its strong output and geometry supplies the rest.</li>
+  <li><b>A plausible clean-up step can make things worse.</b> Removing splat “floaters” lowered PSNR by 4 dB, the first rule for filling unseen surface lowered it by more than 4 dB, and turning every cloud filter off fixed heights while ruining widths. Each safeguard has to be measured alone before it is kept.</li>
+  <li><b>Evaluate where the user will look.</b> The splat scored 26 dB on training views, 20.5 dB on held-out views, and was unusable from the editor’s default overview, where no photo was taken. The metric and the viewpoint of use have to match, and on the seven-photo hallway a held-out score would not have been a fair test at all. The second round on the splat began from a measurement taken where the editor looks from, the thickness and orientation of the surfaces, and its result scores about 1 dB lower in PSNR than the same recipe without planes while being the one that looks like a room from above.</li>
+  <li><b>Test a detector for false alarms first.</b> The first fit check rejected 31% of pieces in the positions they were photographed in. Cheap facts that need no annotation (pieces fit where they stand, nothing fits in a wall, the photographer’s position is free) were enough to find and fix this.</li>
+  <li><b>Scripted checks find what demonstrations hide.</b> Driving the editor from a script found a rounding defect that moved pieces by millimeters on every edit, which no screenshot would show.</li>
+  <li><b>Be explicit about what the system cannot know.</b> The most useful message added in the last iteration is the one that says a spot lies outside what the photos saw.</li>
+</ol>
+
+<h2>References</h2>
+<ol class="refs">
+  <li>H. Lin, S. Chen, J. H. Liew, D. Y. Chen, Z. Li, G. Shi, J. Feng and B. Kang. Depth Anything 3: Recovering the Visual Space from Any Views. arXiv preprint, 2025.</li>
+  <li>N. Carion et al. SAM 3: Segment Anything with Concepts. Meta AI, arXiv preprint, 2025.</li>
+  <li>SAM 3D Team. SAM 3D: 3Dfy Anything in Images. Meta AI, arXiv preprint, 2025.</li>
+  <li>J. Xiang et al. Structured 3D Latents for Scalable and Versatile 3D Generation (TRELLIS). CVPR, 2025.</li>
+  <li>B. Kerbl, G. Kopanas, T. Leimkühler and G. Drettakis. 3D Gaussian Splatting for Real-Time Radiance Field Rendering. ACM Transactions on Graphics 42(4), 2023.</li>
+  <li>V. Ye et al. gsplat: An Open-Source Library for Gaussian Splatting. Journal of Machine Learning Research, 2025.</li>
+  <li>M. A. Fischler and R. C. Bolles. Random Sample Consensus: A Paradigm for Model Fitting with Applications to Image Analysis and Automated Cartography. Communications of the ACM 24(6), 1981.</li>
+  <li>P. J. Besl and N. D. McKay. A Method for Registration of 3-D Shapes. IEEE Transactions on Pattern Analysis and Machine Intelligence 14(2), 1992.</li>
+  <li>Q.-Y. Zhou, J. Park and V. Koltun. Open3D: A Modern Library for 3D Data Processing. arXiv preprint, 2018.</li>
+  <li>three.js, release 160. https://threejs.org.</li>
+  <li>B. Huang, Z. Yu, A. Chen, A. Geiger and S. Gao. 2D Gaussian Splatting for Geometrically Accurate Radiance Fields. SIGGRAPH, 2024.</li>
+  <li>A. Telea. An Image Inpainting Technique Based on the Fast Marching Method. Journal of Graphics Tools 9(1), 2004.</li>
+</ol>
+
+</body>
+</html>

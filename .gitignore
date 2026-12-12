@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+data/
+scenes/
+runs/
+.DS_Store
+.venv-splat/
+demo/
+node_modules/
+*.pyc

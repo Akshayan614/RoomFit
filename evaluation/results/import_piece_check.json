@@ -1,0 +1,938 @@
+{
+ "summary": {
+  "0: file as it is": {
+   "height_error": {
+    "mean": 27.16351573403896,
+    "max": 108.44440739257026
+   },
+   "base_offset_m": {
+    "mean": 12.859492544829845,
+    "max": 50.548362731933594
+   },
+   "pivot_offset_m": {
+    "mean": 90.15277887047242,
+    "max": 360.96289801904106
+   },
+   "box_inflation": {
+    "mean": 0.11140888382988803,
+    "max": 0.6324366382717399
+   }
+  },
+  "1: + up axis": {
+   "height_error": {
+    "mean": 27.126641785300627,
+    "max": 108.44440739257026
+   },
+   "base_offset_m": {
+    "mean": 12.897392766177655,
+    "max": 50.548362731933594
+   },
+   "pivot_offset_m": {
+    "mean": 90.15277406105761,
+    "max": 360.96289801904106
+   },
+   "box_inflation": {
+    "mean": 0.11217918123668982,
+    "max": 0.6324366382717399
+   }
+  },
+  "2: + typed height": {
+   "height_error": {
+    "mean": 4.8566186554031346e-17,
+    "max": 1.2141546638507837e-16
+   },
+   "base_offset_m": {
+    "mean": 0.45732885724265826,
+    "max": 0.46523618693012503
+   },
+   "pivot_offset_m": {
+    "mean": 0.8318316945028379,
+    "max": 3.3178016667226906
+   },
+   "box_inflation": {
+    "mean": 0.1121791812366898,
+    "max": 0.6324366382717401
+   }
+  },
+  "3: + pivot at base": {
+   "height_error": {
+    "mean": 4.8566186554031346e-17,
+    "max": 1.2141546638507837e-16
+   },
+   "base_offset_m": {
+    "mean": 0.0,
+    "max": 0.0
+   },
+   "pivot_offset_m": {
+    "mean": 4.7029802024975864e-17,
+    "max": 2.482534153247273e-16
+   },
+   "box_inflation": {
+    "mean": 0.11217918123668975,
+    "max": 0.6324366382717397
+   }
+  },
+  "4: + heading": {
+   "height_error": {
+    "mean": 4.8566186554031346e-17,
+    "max": 1.2141546638507837e-16
+   },
+   "base_offset_m": {
+    "mean": 0.0,
+    "max": 0.0
+   },
+   "pivot_offset_m": {
+    "mean": 4.7029802024975864e-17,
+    "max": 2.482534153247273e-16
+   },
+   "box_inflation": {
+    "mean": 5.924799986178897e-08,
+    "max": 2.142190365095331e-07
+   }
+  }
+ },
+ "widths": [
+  {
+   "object": "chair_001",
+   "width_m": 0.6919529096300983,
+   "tape_width_m": 0.5588,
+   "error": 0.23828366075536556
+  },
+  {
+   "object": "chair_002",
+   "width_m": 0.6700496111570551,
+   "tape_width_m": 0.4572,
+   "error": 0.46555033061473106
+  },
+  {
+   "object": "chair_003",
+   "width_m": 0.5891940054778049,
+   "tape_width_m": 0.4572,
+   "error": 0.28870079938277526
+  },
+  {
+   "object": "chair_004",
+   "width_m": 0.6731931131617142,
+   "tape_width_m": 0.5588,
+   "error": 0.20471208511401962
+  },
+  {
+   "object": "chair_005",
+   "width_m": 0.5793498698895594,
+   "tape_width_m": 0.4572,
+   "error": 0.2671694442028858
+  }
+ ],
+ "rows": {
+  "0: file as it is": [
+   {
+    "object": "chair_001",
+    "variant": "as_is",
+    "height_error": 0.09404035414506341,
+    "base_offset_m": 0.5005063414573669,
+    "pivot_offset_m": 0.0007079787809969901,
+    "box_inflation": 0.006952815300151682
+   },
+   {
+    "object": "chair_001",
+    "variant": "turned_30",
+    "height_error": 0.09404035414506341,
+    "base_offset_m": 0.5005063414573669,
+    "pivot_offset_m": 0.02014530089778147,
+    "box_inflation": 0.14885992584810537
+   },
+   {
+    "object": "chair_001",
+    "variant": "z_up",
+    "height_error": 0.199995472831676,
+    "base_offset_m": 0.3651886582374573,
+    "pivot_offset_m": 0.0005188555265644604,
+    "box_inflation": 0.0001573425142256113
+   },
+   {
+    "object": "chair_001",
+    "variant": "cm_offset",
+    "height_error": 108.40403541450634,
+    "base_offset_m": 49.949365854263306,
+    "pivot_offset_m": 360.62587224675536,
+    "box_inflation": 0.006952815300151682
+   },
+   {
+    "object": "chair_002",
+    "variant": "as_is",
+    "height_error": 0.08650969447321989,
+    "base_offset_m": 0.49451637268066406,
+    "pivot_offset_m": 0.0007399935086253165,
+    "box_inflation": 0.0032006473143257885
+   },
+   {
+    "object": "chair_002",
+    "variant": "turned_30",
+    "height_error": 0.08650969447321989,
+    "base_offset_m": 0.49451637268066406,
+    "pivot_offset_m": 0.01646235366278703,
+    "box_inflation": 0.6230643879616737
+   },
+   {
+    "object": "chair_002",
+    "variant": "z_up",
+    "height_error": 0.20162615917903334,
+    "base_offset_m": 0.3655471205711365,
+    "pivot_offset_m": 0.002294585310617052,
+    "box_inflation": 8.464365226412696e-05
+   },
+   {
+    "object": "chair_002",
+    "variant": "cm_offset",
+    "height_error": 107.65096944732198,
+    "base_offset_m": 50.548362731933594,
+    "pivot_offset_m": 360.482367523361,
+    "box_inflation": 0.0032006473143262326
+   },
+   {
+    "object": "chair_003",
+    "variant": "as_is",
+    "height_error": 0.09404221190138023,
+    "base_offset_m": 0.5005678534507751,
+    "pivot_offset_m": 0.001706959322711883,
+    "box_inflation": 0.003975068568399909
+   },
+   {
+    "object": "chair_003",
+    "variant": "turned_30",
+    "height_error": 0.09404221190138023,
+    "base_offset_m": 0.5005678534507751,
+    "pivot_offset_m": 0.031727118630091124,
+    "box_inflation": 0.6324366382717399
+   },
+   {
+    "object": "chair_003",
+    "variant": "z_up",
+    "height_error": 0.2928162138918879,
+    "base_offset_m": 0.3246263861656189,
+    "pivot_offset_m": 0.0011648234395979144,
+    "box_inflation": 0.0032750472383304974
+   },
+   {
+    "object": "chair_003",
+    "variant": "cm_offset",
+    "height_error": 108.40422119013802,
+    "base_offset_m": 49.943214654922485,
+    "pivot_offset_m": 360.50806911999126,
+    "box_inflation": 0.003975068568400575
+   },
+   {
+    "object": "chair_004",
+    "variant": "as_is",
+    "height_error": 0.0944440739257025,
+    "base_offset_m": 0.500495195388794,
+    "pivot_offset_m": 0.003108066979664751,
+    "box_inflation": 0.0008616474519684836
+   },
+   {
+    "object": "chair_004",
+    "variant": "turned_30",
+    "height_error": 0.0944440739257025,
+    "base_offset_m": 0.500495195388794,
+    "pivot_offset_m": 0.02596327383118169,
+    "box_inflation": 0.2459757564104006
+   },
+   {
+    "object": "chair_004",
+    "variant": "z_up",
+    "height_error": 0.20007245564606765,
+    "base_offset_m": 0.366365522146225,
+    "pivot_offset_m": 0.00304393117674327,
+    "box_inflation": 7.204308891872735e-05
+   },
+   {
+    "object": "chair_004",
+    "variant": "cm_offset",
+    "height_error": 108.44440739257026,
+    "base_offset_m": 49.950480461120605,
+    "pivot_offset_m": 360.3333288768331,
+    "box_inflation": 0.0008616474519684836
+   },
+   {
+    "object": "chair_005",
+    "variant": "as_is",
+    "height_error": 0.0924475073605802,
+    "base_offset_m": 0.499297171831131,
+    "pivot_offset_m": 0.004486858306750838,
+    "box_inflation": 0.004191844747462259
+   },
+   {
+    "object": "chair_005",
+    "variant": "turned_30",
+    "height_error": 0.0924475073605802,
+    "base_offset_m": 0.499297171831131,
+    "pivot_offset_m": 0.02714767435105092,
+    "box_inflation": 0.5357008460949508
+   },
+   {
+    "object": "chair_005",
+    "variant": "z_up",
+    "height_error": 0.3044525150238998,
+    "base_offset_m": 0.3156508207321167,
+    "pivot_offset_m": 0.003823849741407577,
+    "box_inflation": 0.00018699875253358478
+   },
+   {
+    "object": "chair_005",
+    "variant": "cm_offset",
+    "height_error": 108.24475073605802,
+    "base_offset_m": 50.0702828168869,
+    "pivot_offset_m": 360.96289801904106,
+    "box_inflation": 0.004191844747462703
+   }
+  ],
+  "1: + up axis": [
+   {
+    "object": "chair_001",
+    "variant": "as_is",
+    "height_error": 0.09404035414506341,
+    "base_offset_m": 0.5005063414573669,
+    "pivot_offset_m": 0.0007079787809969901,
+    "box_inflation": 0.006952815300151682
+   },
+   {
+    "object": "chair_001",
+    "variant": "turned_30",
+    "height_error": 0.09404035414506341,
+    "base_offset_m": 0.5005063414573669,
+    "pivot_offset_m": 0.02014530089778147,
+    "box_inflation": 0.14885992584810537
+   },
+   {
+    "object": "chair_001",
+    "variant": "z_up",
+    "height_error": 0.09404035414506341,
+    "base_offset_m": 0.5005063414573669,
+    "pivot_offset_m": 0.0007079787809969901,
+    "box_inflation": 0.006952815300151682
+   },
+   {
+    "object": "chair_001",
+    "variant": "cm_offset",
+    "height_error": 108.40403541450634,
+    "base_offset_m": 49.949365854263306,
+    "pivot_offset_m": 360.62587224675536,
+    "box_inflation": 0.006952815300151682
+   },
+   {
+    "object": "chair_002",
+    "variant": "as_is",
+    "height_error": 0.08650969447321989,
+    "base_offset_m": 0.49451637268066406,
+    "pivot_offset_m": 0.0007399935086253165,
+    "box_inflation": 0.0032006473143257885
+   },
+   {
+    "object": "chair_002",
+    "variant": "turned_30",
+    "height_error": 0.08650969447321989,
+    "base_offset_m": 0.49451637268066406,
+    "pivot_offset_m": 0.01646235366278703,
+    "box_inflation": 0.6230643879616737
+   },
+   {
+    "object": "chair_002",
+    "variant": "z_up",
+    "height_error": 0.08650969447321989,
+    "base_offset_m": 0.49451637268066406,
+    "pivot_offset_m": 0.0007399935086253165,
+    "box_inflation": 0.0032006473143257885
+   },
+   {
+    "object": "chair_002",
+    "variant": "cm_offset",
+    "height_error": 107.65096944732198,
+    "base_offset_m": 50.548362731933594,
+    "pivot_offset_m": 360.482367523361,
+    "box_inflation": 0.0032006473143262326
+   },
+   {
+    "object": "chair_003",
+    "variant": "as_is",
+    "height_error": 0.09404221190138023,
+    "base_offset_m": 0.5005678534507751,
+    "pivot_offset_m": 0.001706959322711883,
+    "box_inflation": 0.003975068568399909
+   },
+   {
+    "object": "chair_003",
+    "variant": "turned_30",
+    "height_error": 0.09404221190138023,
+    "base_offset_m": 0.5005678534507751,
+    "pivot_offset_m": 0.031727118630091124,
+    "box_inflation": 0.6324366382717399
+   },
+   {
+    "object": "chair_003",
+    "variant": "z_up",
+    "height_error": 0.09404221190138023,
+    "base_offset_m": 0.5005678534507751,
+    "pivot_offset_m": 0.001706959322711883,
+    "box_inflation": 0.003975068568399909
+   },
+   {
+    "object": "chair_003",
+    "variant": "cm_offset",
+    "height_error": 108.40422119013802,
+    "base_offset_m": 49.943214654922485,
+    "pivot_offset_m": 360.50806911999126,
+    "box_inflation": 0.003975068568400575
+   },
+   {
+    "object": "chair_004",
+    "variant": "as_is",
+    "height_error": 0.0944440739257025,
+    "base_offset_m": 0.500495195388794,
+    "pivot_offset_m": 0.003108066979664751,
+    "box_inflation": 0.0008616474519684836
+   },
+   {
+    "object": "chair_004",
+    "variant": "turned_30",
+    "height_error": 0.0944440739257025,
+    "base_offset_m": 0.500495195388794,
+    "pivot_offset_m": 0.02596327383118169,
+    "box_inflation": 0.2459757564104006
+   },
+   {
+    "object": "chair_004",
+    "variant": "z_up",
+    "height_error": 0.0944440739257025,
+    "base_offset_m": 0.500495195388794,
+    "pivot_offset_m": 0.003108066979664751,
+    "box_inflation": 0.0008616474519684836
+   },
+   {
+    "object": "chair_004",
+    "variant": "cm_offset",
+    "height_error": 108.44440739257026,
+    "base_offset_m": 49.950480461120605,
+    "pivot_offset_m": 360.3333288768331,
+    "box_inflation": 0.0008616474519684836
+   },
+   {
+    "object": "chair_005",
+    "variant": "as_is",
+    "height_error": 0.0924475073605802,
+    "base_offset_m": 0.499297171831131,
+    "pivot_offset_m": 0.004486858306750838,
+    "box_inflation": 0.004191844747462259
+   },
+   {
+    "object": "chair_005",
+    "variant": "turned_30",
+    "height_error": 0.0924475073605802,
+    "base_offset_m": 0.499297171831131,
+    "pivot_offset_m": 0.02714767435105092,
+    "box_inflation": 0.5357008460949508
+   },
+   {
+    "object": "chair_005",
+    "variant": "z_up",
+    "height_error": 0.0924475073605802,
+    "base_offset_m": 0.499297171831131,
+    "pivot_offset_m": 0.004486858306750838,
+    "box_inflation": 0.004191844747462259
+   },
+   {
+    "object": "chair_005",
+    "variant": "cm_offset",
+    "height_error": 108.24475073605802,
+    "base_offset_m": 50.0702828168869,
+    "pivot_offset_m": 360.96289801904106,
+    "box_inflation": 0.004191844747462703
+   }
+  ],
+  "2: + typed height": [
+   {
+    "object": "chair_001",
+    "variant": "as_is",
+    "height_error": 1.2141546638507837e-16,
+    "base_offset_m": 0.4574843510671844,
+    "pivot_offset_m": 0.000647123095884559,
+    "box_inflation": 0.00695281530015146
+   },
+   {
+    "object": "chair_001",
+    "variant": "turned_30",
+    "height_error": 1.2141546638507837e-16,
+    "base_offset_m": 0.4574843510671844,
+    "pivot_offset_m": 0.01841367260490495,
+    "box_inflation": 0.14885992584810537
+   },
+   {
+    "object": "chair_001",
+    "variant": "z_up",
+    "height_error": 1.2141546638507837e-16,
+    "base_offset_m": 0.4574843510671844,
+    "pivot_offset_m": 0.000647123095884559,
+    "box_inflation": 0.00695281530015146
+   },
+   {
+    "object": "chair_001",
+    "variant": "cm_offset",
+    "height_error": 1.2141546638507837e-16,
+    "base_offset_m": 0.45655871527057323,
+    "pivot_offset_m": 3.2962757806915275,
+    "box_inflation": 0.006952815300151238
+   },
+   {
+    "object": "chair_002",
+    "variant": "as_is",
+    "height_error": 0.0,
+    "base_offset_m": 0.4551421632003237,
+    "pivot_offset_m": 0.0006810740045758065,
+    "box_inflation": 0.0032006473143257885
+   },
+   {
+    "object": "chair_002",
+    "variant": "turned_30",
+    "height_error": 0.0,
+    "base_offset_m": 0.4551421632003237,
+    "pivot_offset_m": 0.015151593903419872,
+    "box_inflation": 0.623064387961674
+   },
+   {
+    "object": "chair_002",
+    "variant": "z_up",
+    "height_error": 0.0,
+    "base_offset_m": 0.4551421632003237,
+    "pivot_offset_m": 0.0006810740045758065,
+    "box_inflation": 0.0032006473143257885
+   },
+   {
+    "object": "chair_002",
+    "variant": "cm_offset",
+    "height_error": 0.0,
+    "base_offset_m": 0.46523618693012503,
+    "pivot_offset_m": 3.3178016667226906,
+    "box_inflation": 0.0032006473143262326
+   },
+   {
+    "object": "chair_003",
+    "variant": "as_is",
+    "height_error": 1.2141546638507837e-16,
+    "base_offset_m": 0.45753979874397904,
+    "pivot_offset_m": 0.0015602316840639043,
+    "box_inflation": 0.003975068568400131
+   },
+   {
+    "object": "chair_003",
+    "variant": "turned_30",
+    "height_error": 1.2141546638507837e-16,
+    "base_offset_m": 0.45753979874397904,
+    "pivot_offset_m": 0.028999903554864894,
+    "box_inflation": 0.6324366382717401
+   },
+   {
+    "object": "chair_003",
+    "variant": "z_up",
+    "height_error": 1.2141546638507837e-16,
+    "base_offset_m": 0.45753979874397904,
+    "pivot_offset_m": 0.0015602316840639043,
+    "box_inflation": 0.003975068568400131
+   },
+   {
+    "object": "chair_003",
+    "variant": "cm_offset",
+    "height_error": 0.0,
+    "base_offset_m": 0.45650171548796237,
+    "pivot_offset_m": 3.295193413912702,
+    "box_inflation": 0.003975068568401019
+   },
+   {
+    "object": "chair_004",
+    "variant": "as_is",
+    "height_error": 0.0,
+    "base_offset_m": 0.4573054094884437,
+    "pivot_offset_m": 0.002839859115428641,
+    "box_inflation": 0.0008616474519682615
+   },
+   {
+    "object": "chair_004",
+    "variant": "turned_30",
+    "height_error": 0.0,
+    "base_offset_m": 0.4573054094884437,
+    "pivot_offset_m": 0.023722796303380828,
+    "box_inflation": 0.24597575641040104
+   },
+   {
+    "object": "chair_004",
+    "variant": "z_up",
+    "height_error": 0.0,
+    "base_offset_m": 0.4573054094884437,
+    "pivot_offset_m": 0.002839859115428641,
+    "box_inflation": 0.0008616474519682615
+   },
+   {
+    "object": "chair_004",
+    "variant": "cm_offset",
+    "height_error": 1.2141546638507837e-16,
+    "base_offset_m": 0.4564004835985027,
+    "pivot_offset_m": 3.292386860703992,
+    "box_inflation": 0.0008616474519675954
+   },
+   {
+    "object": "chair_005",
+    "variant": "as_is",
+    "height_error": 0.0,
+    "base_offset_m": 0.4570445430714226,
+    "pivot_offset_m": 0.0041071614668162365,
+    "box_inflation": 0.004191844747462259
+   },
+   {
+    "object": "chair_005",
+    "variant": "turned_30",
+    "height_error": 0.0,
+    "base_offset_m": 0.4570445430714226,
+    "pivot_offset_m": 0.024850323853675478,
+    "box_inflation": 0.5357008460949506
+   },
+   {
+    "object": "chair_005",
+    "variant": "z_up",
+    "height_error": 0.0,
+    "base_offset_m": 0.4570445430714226,
+    "pivot_offset_m": 0.0041071614668162365,
+    "box_inflation": 0.004191844747462259
+   },
+   {
+    "object": "chair_005",
+    "variant": "cm_offset",
+    "height_error": 0.0,
+    "base_offset_m": 0.4583312468519404,
+    "pivot_offset_m": 3.304166979072061,
+    "box_inflation": 0.004191844747462703
+   }
+  ],
+  "3: + pivot at base": [
+   {
+    "object": "chair_001",
+    "variant": "as_is",
+    "height_error": 1.2141546638507837e-16,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 0.0,
+    "box_inflation": 0.006952815300151682
+   },
+   {
+    "object": "chair_001",
+    "variant": "turned_30",
+    "height_error": 1.2141546638507837e-16,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 0.0,
+    "box_inflation": 0.14885992584810537
+   },
+   {
+    "object": "chair_001",
+    "variant": "z_up",
+    "height_error": 1.2141546638507837e-16,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 0.0,
+    "box_inflation": 0.006952815300151682
+   },
+   {
+    "object": "chair_001",
+    "variant": "cm_offset",
+    "height_error": 1.2141546638507837e-16,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 2.482534153247273e-16,
+    "box_inflation": 0.006952815300151682
+   },
+   {
+    "object": "chair_002",
+    "variant": "as_is",
+    "height_error": 0.0,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 0.0,
+    "box_inflation": 0.0032006473143257885
+   },
+   {
+    "object": "chair_002",
+    "variant": "turned_30",
+    "height_error": 0.0,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 0.0,
+    "box_inflation": 0.623064387961674
+   },
+   {
+    "object": "chair_002",
+    "variant": "z_up",
+    "height_error": 0.0,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 0.0,
+    "box_inflation": 0.0032006473143257885
+   },
+   {
+    "object": "chair_002",
+    "variant": "cm_offset",
+    "height_error": 0.0,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 1.1102230246251565e-16,
+    "box_inflation": 0.0032006473143255665
+   },
+   {
+    "object": "chair_003",
+    "variant": "as_is",
+    "height_error": 1.2141546638507837e-16,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 0.0,
+    "box_inflation": 0.003975068568400131
+   },
+   {
+    "object": "chair_003",
+    "variant": "turned_30",
+    "height_error": 1.2141546638507837e-16,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 0.0,
+    "box_inflation": 0.6324366382717397
+   },
+   {
+    "object": "chair_003",
+    "variant": "z_up",
+    "height_error": 1.2141546638507837e-16,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 0.0,
+    "box_inflation": 0.003975068568400131
+   },
+   {
+    "object": "chair_003",
+    "variant": "cm_offset",
+    "height_error": 0.0,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 2.482534153247273e-16,
+    "box_inflation": 0.003975068568399909
+   },
+   {
+    "object": "chair_004",
+    "variant": "as_is",
+    "height_error": 0.0,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 0.0,
+    "box_inflation": 0.0008616474519682615
+   },
+   {
+    "object": "chair_004",
+    "variant": "turned_30",
+    "height_error": 0.0,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 0.0,
+    "box_inflation": 0.24597575641040104
+   },
+   {
+    "object": "chair_004",
+    "variant": "z_up",
+    "height_error": 0.0,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 0.0,
+    "box_inflation": 0.0008616474519682615
+   },
+   {
+    "object": "chair_004",
+    "variant": "cm_offset",
+    "height_error": 1.2141546638507837e-16,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 2.220446049250313e-16,
+    "box_inflation": 0.0008616474519682615
+   },
+   {
+    "object": "chair_005",
+    "variant": "as_is",
+    "height_error": 0.0,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 0.0,
+    "box_inflation": 0.004191844747462259
+   },
+   {
+    "object": "chair_005",
+    "variant": "turned_30",
+    "height_error": 0.0,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 0.0,
+    "box_inflation": 0.5357008460949506
+   },
+   {
+    "object": "chair_005",
+    "variant": "z_up",
+    "height_error": 0.0,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 0.0,
+    "box_inflation": 0.004191844747462259
+   },
+   {
+    "object": "chair_005",
+    "variant": "cm_offset",
+    "height_error": 0.0,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 1.1102230246251565e-16,
+    "box_inflation": 0.004191844747462703
+   }
+  ],
+  "4: + heading": [
+   {
+    "object": "chair_001",
+    "variant": "as_is",
+    "height_error": 1.2141546638507837e-16,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 0.0,
+    "box_inflation": 0.0
+   },
+   {
+    "object": "chair_001",
+    "variant": "turned_30",
+    "height_error": 1.2141546638507837e-16,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 0.0,
+    "box_inflation": 1.8506999266421076e-08
+   },
+   {
+    "object": "chair_001",
+    "variant": "z_up",
+    "height_error": 1.2141546638507837e-16,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 0.0,
+    "box_inflation": 0.0
+   },
+   {
+    "object": "chair_001",
+    "variant": "cm_offset",
+    "height_error": 1.2141546638507837e-16,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 1.1102230246251565e-16,
+    "box_inflation": 0.0
+   },
+   {
+    "object": "chair_002",
+    "variant": "as_is",
+    "height_error": 0.0,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 0.0,
+    "box_inflation": 1.2996210752014292e-07
+   },
+   {
+    "object": "chair_002",
+    "variant": "turned_30",
+    "height_error": 0.0,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 0.0,
+    "box_inflation": 0.0
+   },
+   {
+    "object": "chair_002",
+    "variant": "z_up",
+    "height_error": 0.0,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 0.0,
+    "box_inflation": 1.2996210752014292e-07
+   },
+   {
+    "object": "chair_002",
+    "variant": "cm_offset",
+    "height_error": 0.0,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 2.482534153247273e-16,
+    "box_inflation": 1.2996210752014292e-07
+   },
+   {
+    "object": "chair_003",
+    "variant": "as_is",
+    "height_error": 1.2141546638507837e-16,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 0.0,
+    "box_inflation": 0.0
+   },
+   {
+    "object": "chair_003",
+    "variant": "turned_30",
+    "height_error": 1.2141546638507837e-16,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 0.0,
+    "box_inflation": 2.142190365095331e-07
+   },
+   {
+    "object": "chair_003",
+    "variant": "z_up",
+    "height_error": 1.2141546638507837e-16,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 0.0,
+    "box_inflation": 0.0
+   },
+   {
+    "object": "chair_003",
+    "variant": "cm_offset",
+    "height_error": 0.0,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 1.1102230246251565e-16,
+    "box_inflation": 0.0
+   },
+   {
+    "object": "chair_004",
+    "variant": "as_is",
+    "height_error": 0.0,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 0.0,
+    "box_inflation": 0.0
+   },
+   {
+    "object": "chair_004",
+    "variant": "turned_30",
+    "height_error": 0.0,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 0.0,
+    "box_inflation": 6.77091613887626e-08
+   },
+   {
+    "object": "chair_004",
+    "variant": "z_up",
+    "height_error": 0.0,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 0.0,
+    "box_inflation": 0.0
+   },
+   {
+    "object": "chair_004",
+    "variant": "cm_offset",
+    "height_error": 1.2141546638507837e-16,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 2.482534153247273e-16,
+    "box_inflation": 0.0
+   },
+   {
+    "object": "chair_005",
+    "variant": "as_is",
+    "height_error": 0.0,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 0.0,
+    "box_inflation": 1.648794925035446e-07
+   },
+   {
+    "object": "chair_005",
+    "variant": "turned_30",
+    "height_error": 0.0,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 0.0,
+    "box_inflation": 0.0
+   },
+   {
+    "object": "chair_005",
+    "variant": "z_up",
+    "height_error": 0.0,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 0.0,
+    "box_inflation": 1.648794925035446e-07
+   },
+   {
+    "object": "chair_005",
+    "variant": "cm_offset",
+    "height_error": 0.0,
+    "base_offset_m": 0.0,
+    "pivot_offset_m": 2.220446049250313e-16,
+    "box_inflation": 1.648794925035446e-07
+   }
+  ]
+ }
+}

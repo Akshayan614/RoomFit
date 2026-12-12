@@ -1,0 +1,8 @@
+# For the editor stage and serve_editor.py on a laptop (no GPU needed).
+# The GPU stages run in the Depth Anything 3 / SAM3 environment and the SAM 3D Objects environment.
+open3d==0.18.0
+numpy<2
+trimesh
+pillow
+scipy
+fast-simplification
